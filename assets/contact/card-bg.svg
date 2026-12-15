@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="462" height="612" viewBox="0 0 462 612" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Image" clip-path="url(#clip0_0_4)">
+<path id="Vector" d="M450 0H11.0595V10.2306C11.0595 10.7828 10.6118 11.2306 10.0595 11.2306H0V600.328H10.0595C10.6118 600.328 11.0595 600.776 11.0595 601.328V612H450V600.328C450 599.776 450.448 599.328 451 599.328H462V12.2306H451C450.448 12.2306 450 11.7828 450 11.2306V0Z" fill-rule="evenodd" clip-rule="evenodd" fill="#EFE5D7"/>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="462" height="612" fill="white"/>
+</clipPath>
+</defs>
+</svg>

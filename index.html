@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Parenthèse – Institut de bien-être & d’expertise capillaire à Steenvoorde</title>
+  <meta name="description" content="Du Head Spa aux solutions capillaires personnalisées, découvrez La Parenthèse, un lieu intime à Steenvoorde où chaque prestation est pensée pour vous.">
+  <script>
+    document.documentElement.classList.add('js', 'is-loading');
+    // Filet de sécurité : jamais de contenu masqué si un script ne charge pas
+    setTimeout(function () { document.documentElement.classList.remove('is-loading'); }, 2500);
+  </script>
+
+  <link rel="preload" href="assets/fonts/sentient-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar" data-intro="nav">
+    <div class="navbar__inner">
+      <button class="navbar__menu menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Ouvrir le menu">
+        <svg class="navbar__burger" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <path class="navbar__burger-line navbar__burger-line--top" d="M4 9H20" stroke="#A85335" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="navbar__burger-line navbar__burger-line--bottom" d="M4 15H20" stroke="#A85335" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Menu</span>
+      </button>
+      <a class="navbar__logo" href="index.html" aria-label="La Parenthèse – accueil">
+        <img src="assets/logo.svg" width="154.474" height="24" alt="La Parenthèse">
+      </a>
+      <a class="btn btn--secondary navbar__cta" href="contact.html">Contact</a>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" data-sidebar-close hidden></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Menu principal" aria-hidden="true" inert>
+    <div class="sidebar__frieze" aria-hidden="true">
+      <div class="frieze frieze--top"></div>
+      <div class="frieze frieze--bottom"></div>
+      <div class="frieze frieze--left"></div>
+      <div class="frieze frieze--right"></div>
+    </div>
+
+    <div class="sidebar__frame">
+      <nav class="sidebar__col sidebar__col--main">
+        <ul class="sidebar__list">
+          <li><a class="sidebar__item is-active" href="prendre-soin-de-soi.html" data-panel="soin" aria-controls="panel-soin" aria-current="true"><span class="sidebar__num">01.</span><span class="sidebar__label">Prendre soin de soi</span><span class="sidebar__indicator" aria-hidden="true"></span></a></li>
+          <li><a class="sidebar__item" href="retrouver-confiance.html" data-panel="confiance" aria-controls="panel-confiance"><span class="sidebar__num">02.</span><span class="sidebar__label">Retrouver confiance</span><span class="sidebar__indicator" aria-hidden="true"></span></a></li>
+          <li><a class="sidebar__item" href="a-propos.html" data-panel="institut" data-direct aria-controls="panel-institut"><span class="sidebar__num">03.</span><span class="sidebar__label">Découvrir l’institut</span><span class="sidebar__indicator" aria-hidden="true"></span></a></li>
+          <li><a class="sidebar__item" href="contact.html"><span class="sidebar__num">04.</span><span class="sidebar__label">Notre contact</span><span class="sidebar__indicator" aria-hidden="true"></span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar__col sidebar__col--sub">
+        <nav class="sidebar__panel is-active" id="panel-soin" data-panel="soin" aria-label="Prendre soin de soi">
+          <ul class="sidebar__list">
+            <li><a class="sidebar__item" href="head-spa.html"><span class="sidebar__num">01.</span><span class="sidebar__label">Head spa</span><span class="sidebar__indicator" aria-hidden="true"></span></a></li>
+            <li><a class="sidebar__item" href="head-spa.html#massages"><span class="sidebar__num">02.</span><span class="sidebar__label">Massages</span><span class="sidebar__indicator" aria-hidden="true"></span></a></li>
+            <li><a class="sidebar__item" href="drainage-lymphatique.html"><span class="sidebar__num">03.</span><span class="sidebar__label">Drainage lymphatique</span><span class="sidebar__indicator" aria-hidden="true"></span></a></li>
+            <li><a class="sidebar__item" href="head-spa.html#possibilites"><span class="sidebar__num">04.</span><span class="sidebar__label">Formules homme et enfant</span><span class="sidebar__indicator" aria-hidden="true"></span></a></li>
+          </ul>
+        </nav>
+
+        <nav class="sidebar__panel" id="panel-confiance" data-panel="confiance" aria-label="Retrouver confiance" inert>
+          <ul class="sidebar__list">
+            <li class="sidebar__group">Solutions capillaires</li>
+            <li><a class="sidebar__item" href="perruques-protheses-capillaires.html"><span class="sidebar__num">01.</span><span class="sidebar__label">Perruques</span><span class="sidebar__indicator" aria-hidden="true"></span></a></li>
+            <li><a class="sidebar__item" href="perruques-protheses-capillaires.html#possibilites"><span class="sidebar__num">02.</span><span class="sidebar__label">Prothèses</span><span class="sidebar__indicator" aria-hidden="true"></span></a></li>
+            <li><a class="sidebar__item" href="complements-capillaires.html"><span class="sidebar__num">03.</span><span class="sidebar__label">Compléments</span><span class="sidebar__indicator" aria-hidden="true"></span></a></li>
+            <li><a class="sidebar__item" href="tricopigmentation.html"><span class="sidebar__num">04.</span><span class="sidebar__label">Tricopigmentation</span><span class="sidebar__indicator" aria-hidden="true"></span></a></li>
+            <li class="sidebar__group">Dermopigmentation</li>
+            <li><a class="sidebar__item" href="areole-mammaire-3d.html"><span class="sidebar__num">01.</span><span class="sidebar__label">Aréole 3D</span><span class="sidebar__indicator" aria-hidden="true"></span></a></li>
+            <li><a class="sidebar__item" href="dermopigmentation-correctrice.html"><span class="sidebar__num">02.</span><span class="sidebar__label">Cicatrices</span><span class="sidebar__indicator" aria-hidden="true"></span></a></li>
+            <li><a class="sidebar__item" href="dermographie-sourcils-yeux.html"><span class="sidebar__num">03.</span><span class="sidebar__label">Sourcils et yeux</span><span class="sidebar__indicator" aria-hidden="true"></span></a></li>
+          </ul>
+        </nav>
+
+        <nav class="sidebar__panel" id="panel-institut" data-panel="institut" aria-label="Découvrir l’institut" inert>
+          <ul class="sidebar__list">
+            <li><a class="sidebar__item" href="a-propos.html#cecile"><span class="sidebar__num">01.</span><span class="sidebar__label">Cécile</span><span class="sidebar__indicator" aria-hidden="true"></span></a></li>
+            <li><a class="sidebar__item" href="a-propos.html#parcours"><span class="sidebar__num">02.</span><span class="sidebar__label">Mon parcours</span><span class="sidebar__indicator" aria-hidden="true"></span></a></li>
+            <li><a class="sidebar__item" href="a-propos.html#lieu"><span class="sidebar__num">03.</span><span class="sidebar__label">Le lieu</span><span class="sidebar__indicator" aria-hidden="true"></span></a></li>
+            <li><a class="sidebar__item" href="a-propos.html#galerie"><span class="sidebar__num">04.</span><span class="sidebar__label">Galerie des photos</span><span class="sidebar__indicator" aria-hidden="true"></span></a></li>
+            <li><a class="sidebar__item" href="a-propos.html#infos-pratiques"><span class="sidebar__num">05.</span><span class="sidebar__label">Informations pratiques</span><span class="sidebar__indicator" aria-hidden="true"></span></a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__inner">
+        <div class="hero__heading">
+          <p class="badge" data-intro="badge">Institut de bien-être &amp; d’expertise capillaire à Steenvoorde</p>
+          <h1 class="h1" data-intro="title">Une parenthèse pour prendre soin de vous.</h1>
+        </div>
+        <p class="hero__lead" data-intro="lead">Du Head Spa aux solutions capillaires personnalisées, découvrez un lieu intime où chaque prestation est pensée pour vous, vos besoins et votre bien-être.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="prendre-soin-de-soi.html" data-intro="action">Prendre soin de vous</a>
+          <a class="btn btn--outline" href="retrouver-confiance.html" data-intro="action">Retrouver confiance</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Image → About (transition au scroll) -->
+    <section class="immersion" data-immersion>
+      <div class="panel panel--visual">
+        <div class="frieze-band frieze-band--top" aria-hidden="true" data-frieze="even"></div>
+        <figure class="panel__body visual">
+          <img class="visual__img" src="assets/hero.webp" width="1440" height="889"
+               alt="Massage du dos dans une cabine baignée de lumière chaude">
+        </figure>
+        <div class="frieze-band frieze-band--bottom" aria-hidden="true" data-frieze="odd"></div>
+      </div>
+
+      <div class="panel panel--about" id="institut">
+        <div class="frieze-band frieze-band--top" aria-hidden="true" data-frieze="even"></div>
+        <div class="panel__body">
+          <div class="about">
+            <h2 class="h2 about__title" data-about>Un lieu à part,<br>pensé pour vous.</h2>
+            <div class="about__text">
+              <p data-about>Au cœur des Flandres, La Parenthèse vous accueille dans un espace privatif et chaleureux. Forte de 27 années d’expérience dans la coiffure, Cécile associe expertise capillaire, bien-être et accompagnement personnalisé.</p>
+              <p data-about>Que vous ressentiez le besoin de vous détendre, de prendre soin de vos cheveux ou de retrouver confiance en votre image, La Parenthèse vous offre un espace où vous pouvez être pleinement vous-même, à l’abri des regards.</p>
+            </div>
+            <a class="link" href="a-propos.html" data-about>Découvrir l’institut <span class="link__arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="frieze-band frieze-band--bottom" aria-hidden="true" data-frieze="odd"></div>
+      </div>
+    </section>
+
+    <!-- Nos univers -->
+    <section class="univers" aria-labelledby="univers-title">
+      <header class="univers__header" data-reveal>
+        <div class="univers__heading">
+          <p class="caption">Nos univers</p>
+          <h2 class="h2-lg" id="univers-title">Deux univers, une même<br class="univers__br"> attention portée à vous.</h2>
+        </div>
+        <p class="univers__lead">Parce que prendre soin de soi revêt différentes formes, La Parenthèse vous accompagne selon vos besoins, vos envies et les étapes de votre vie.</p>
+      </header>
+
+      <div class="univers__cards" data-univers>
+        <article class="univers-card is-active" id="prendre-soin" data-reveal>
+          <div class="univers-card__media" aria-hidden="true">
+            <img class="is-active" src="assets/univers/soin-head-spa.webp" width="2000" height="1500" alt="" loading="lazy" decoding="async">
+            <img src="assets/univers/soin-massages.webp" width="1440" height="889" alt="" loading="lazy" decoding="async">
+            <img src="assets/univers/soin-drainage.webp" width="1080" height="1080" alt="" loading="lazy" decoding="async">
+            <img src="assets/univers/soin-formules.webp" width="2000" height="1333" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="univers-card__heading">
+            <h3 class="h3">Prendre soin de soi</h3>
+            <p class="univers-card__text">Accordez-vous un moment de détente et de bien-être à travers des soins personnalisés, pensés pour relâcher les tensions et vous recentrer sur vous-même.</p>
+          </div>
+          <ul class="univers-card__list">
+            <li><a class="univers-card__item is-active" href="head-spa.html"><span class="univers-card__num">01.</span><span class="univers-card__label">Head spa</span><span class="univers-card__indicator" aria-hidden="true"></span></a></li>
+            <li><a class="univers-card__item" href="head-spa.html#massages"><span class="univers-card__num">02.</span><span class="univers-card__label">Massages</span><span class="univers-card__indicator" aria-hidden="true"></span></a></li>
+            <li><a class="univers-card__item" href="drainage-lymphatique.html"><span class="univers-card__num">03.</span><span class="univers-card__label">Drainage lymphatique</span><span class="univers-card__indicator" aria-hidden="true"></span></a></li>
+            <li><a class="univers-card__item" href="head-spa.html#possibilites"><span class="univers-card__num">04.</span><span class="univers-card__label">Formules homme et enfant</span><span class="univers-card__indicator" aria-hidden="true"></span></a></li>
+          </ul>
+          <a class="btn btn--light btn--sm univers-card__cta" href="prendre-soin-de-soi.html">Découvrir les soins</a>
+        </article>
+
+        <article class="univers-card" id="confiance" data-reveal>
+          <div class="univers-card__media" aria-hidden="true">
+            <img class="is-active" src="assets/univers/confiance-perruques.webp" width="2000" height="1324" alt="" loading="lazy" decoding="async">
+            <img src="assets/univers/confiance-complements.webp" width="1646" height="1080" alt="" loading="lazy" decoding="async">
+            <img src="assets/univers/confiance-tricopigmentation.webp" width="2000" height="1311" alt="" loading="lazy" decoding="async">
+            <img src="assets/univers/confiance-dermopigmentation.webp" width="1600" height="1800" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="univers-card__heading">
+            <h3 class="h3">Retrouver confiance</h3>
+            <p class="univers-card__text">Retrouvez une image de vous qui vous ressemble grâce à des solutions personnalisées, proposées avec écoute, expertise et discrétion.</p>
+          </div>
+          <ul class="univers-card__list">
+            <li><a class="univers-card__item is-active" href="perruques-protheses-capillaires.html"><span class="univers-card__num">01.</span><span class="univers-card__label">Perruques</span><span class="univers-card__indicator" aria-hidden="true"></span></a></li>
+            <li><a class="univers-card__item" href="complements-capillaires.html"><span class="univers-card__num">02.</span><span class="univers-card__label">Compléments capillaires</span><span class="univers-card__indicator" aria-hidden="true"></span></a></li>
+            <li><a class="univers-card__item" href="tricopigmentation.html"><span class="univers-card__num">03.</span><span class="univers-card__label">Tricopigmentation</span><span class="univers-card__indicator" aria-hidden="true"></span></a></li>
+            <li><a class="univers-card__item" href="retrouver-confiance.html#dermopigmentation"><span class="univers-card__num">04.</span><span class="univers-card__label">Dermopigmentation</span><span class="univers-card__indicator" aria-hidden="true"></span></a></li>
+          </ul>
+          <a class="btn btn--light-outline btn--sm univers-card__cta" href="retrouver-confiance.html">Découvrir les solutions</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Témoignages (bandeau défilant) -->
+    <section class="temoignages" aria-label="Témoignages de clientes">
+      <div class="frieze-band frieze-band--top" aria-hidden="true" data-frieze="even"></div>
+      <div class="temoignages__body" data-marquee>
+        <ul class="temoignages__track">
+          <li class="temoignage">
+            <blockquote class="temoignage__quote">Un accueil chaleureux, une ambiance apaisante et un véritable moment de détente. Des cheveux plus légers et brillants après le soin.</blockquote>
+            <p class="temoignage__author">Charlotte - Bien-être capillaire</p>
+          </li>
+          <li class="temoignage">
+            <blockquote class="temoignage__quote">Une très belle expérience pour sa fille de 11 ans, qui a tellement apprécié les massages qu’elle s’est endormie pendant le soin.</blockquote>
+            <p class="temoignage__author">Julie - Head Spa Bambino</p>
+          </li>
+          <li class="temoignage">
+            <blockquote class="temoignage__quote">Beaucoup de douceur, d’écoute et de minutie, pour un résultat naturel et discret, à la hauteur de ses attentes.</blockquote>
+            <p class="temoignage__author">Julie - Maquillage semi-permanent</p>
+          </li>
+        </ul>
+      </div>
+      <div class="frieze-band frieze-band--bottom" aria-hidden="true" data-frieze="odd"></div>
+    </section>
+
+    <!-- CTA : prise de rendez-vous -->
+    <section class="cta" aria-labelledby="cta-title">
+      <figure class="cta__media">
+        <img src="assets/cta-desert.webp" width="1226" height="1472" alt="" loading="lazy" decoding="async">
+      </figure>
+      <div class="cta__panel">
+        <div class="cta__frame" data-cta>
+          <div class="frieze frieze--top" aria-hidden="true"></div>
+          <div class="frieze frieze--bottom" aria-hidden="true"></div>
+          <div class="frieze frieze--left" aria-hidden="true"></div>
+          <div class="frieze frieze--right" aria-hidden="true"></div>
+          <div class="cta__content">
+            <h2 class="h3 cta__title" id="cta-title">Et si vous preniez<br> un moment pour vous ?</h2>
+            <p class="cta__text">Pour une première découverte, un besoin particulier ou simplement l’envie de vous accorder un instant de bien-être, Cécile vous accueille dans un cadre intime et vous accompagne vers la prestation qui vous correspond.</p>
+            <div class="cta__actions">
+              <a class="btn btn--light btn--lg" href="contact.html">Prendre rendez-vous</a>
+              <a class="btn btn--light-outline btn--lg" href="a-propos.html">Découvrir l’institut</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 class="h2-lg faq__title" id="faq-title">Questions avant votre <br class="faq__br">première visite.</h2>
+      <div class="faq__list" data-faq>
+        <div class="faq__item">
+          <h3 class="faq__question">Qu’est-ce que le Head Spa ?</h3>
+          <p class="faq__answer">Inspiré des rituels japonais, le Head Spa associe massages crâniens, soin du cuir chevelu et soin des cheveux. Il offre un moment de détente tout en répondant aux besoins spécifiques de votre chevelure.</p>
+        </div>
+        <div class="faq__divider" aria-hidden="true"></div>
+        <div class="faq__item">
+          <h3 class="faq__question">Comment savoir quelle prestation me correspond ?</h3>
+          <p class="faq__answer">Cécile vous accompagne dans votre choix en prenant le temps de comprendre vos besoins et vos attentes. N’hésitez pas à prendre contact avec elle pour bénéficier de conseils personnalisés.</p>
+        </div>
+        <div class="faq__divider" aria-hidden="true"></div>
+        <div class="faq__item">
+          <h3 class="faq__question">Les rendez-vous se déroulent-ils dans un espace privatif ?</h3>
+          <p class="faq__answer">Oui, La Parenthèse vous accueille dans un espace intime et chaleureux, à l’abri des regards, pour vous permettre de profiter pleinement de votre rendez-vous.</p>
+        </div>
+        <div class="faq__divider" aria-hidden="true"></div>
+        <div class="faq__item">
+          <h3 class="faq__question">Proposez-vous des prestations adaptées aux hommes et aux enfants ?</h3>
+          <p class="faq__answer">Oui, La Parenthèse propose notamment des formules Head Spa adaptées aux femmes, aux hommes et aux enfants, ainsi que des solutions capillaires pour les femmes et les hommes.</p>
+        </div>
+        <div class="faq__divider" aria-hidden="true"></div>
+        <div class="faq__item">
+          <h3 class="faq__question">Puis-je être accompagné dans le choix d’une perruque ?</h3>
+          <p class="faq__answer">Cécile vous accompagne dans le choix et la personnalisation de votre <a href="perruques-protheses-capillaires.html">perruque</a> ou <a href="complements-capillaires.html">complément capillaire</a>, en tenant compte de votre morphologie, de vos préférences et de vos attentes.</p>
+        </div>
+        <div class="faq__divider" aria-hidden="true"></div>
+        <div class="faq__item">
+          <h3 class="faq__question">Puis-je offrir une prestation à un proche ?</h3>
+          <p class="faq__answer">Oui, La Parenthèse propose des cartes cadeaux pour offrir un moment de bien-être à une personne qui vous est chère. Contactez l’institut pour connaître les modalités.</p>
+        </div>
+        <div class="faq__divider" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <img class="footer__bg" src="assets/footer-ciel.webp" width="1000" height="800" alt="" loading="lazy" decoding="async">
+
+    <p class="footer__tagline">Un lieu intime dédié au bien-être, <br class="footer__br">à l’expertise capillaire et à la confiance en soi, à Steenvoorde.</p>
+
+    <div class="footer__content">
+      <div class="footer__cols">
+        <nav class="footer__col" aria-labelledby="footer-nav">
+          <p class="footer__heading" id="footer-nav">Navigation</p>
+          <ul class="footer__list">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="prendre-soin-de-soi.html">Prendre soin de soi</a></li>
+            <li><a href="retrouver-confiance.html">Retrouver confiance</a></li>
+            <li><a href="a-propos.html">L’institut</a></li>
+            <li><a href="#cartes-cadeaux">Cartes cadeaux</a></li>
+            <li><a href="contact.html">Prendre rendez-vous</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <p class="footer__heading">Adresse</p>
+          <ul class="footer__list">
+            <li><address>56 chemin des Cendres<br>59114 Steenvoorde</address></li>
+            <li><a href="tel:+33663959420">06 63 95 94 20</a></li>
+            <li><a href="mailto:institut@laparenthese59114.fr">institut<wbr>@laparenthese59114.fr</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <p class="footer__heading">Horaires</p>
+          <ul class="footer__list">
+            <li>Du mardi au vendredi</li>
+            <li>De 9h30 à 18h00</li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <p class="footer__heading">Suivez-nous</p>
+          <ul class="footer__list">
+            <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <a href="#mentions-legales">Légal</a>
+        <a href="https://agence-orem.fr" target="_blank" rel="noopener">Brand refresh &amp; site réalisé par Orem</a>
+      </div>
+    </div>
+
+    <div class="footer__logo" data-footer-logo>
+      <img src="assets/footer-logo.svg" width="1500" height="233.049" alt="La Parenthèse" loading="lazy" decoding="async">
+    </div>
+  </footer>
+
+  <script src="vendor/gsap-3.15.1.min.js"></script>
+  <script src="vendor/ScrollTrigger-3.15.1.min.js"></script>
+  <script src="vendor/lenis-1.3.30.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
