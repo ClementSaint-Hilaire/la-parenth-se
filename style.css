@@ -688,6 +688,13 @@ html.lenis body { height: auto; }
   .sidebar { width: 100vw; }
 }
 
+/* Écran peu haut : sous-menus resserrés pour que « Retrouver confiance »
+   (trois groupes) tienne sans défilement */
+@media (min-width: 768px) and (max-height: 959px) {
+  .sidebar__col--sub .sidebar__item { padding-block: 16px; }
+  .sidebar__col--sub .sidebar__group { padding-block: 12px; }
+}
+
 @media (max-width: 767px) {
   :root {
     --frieze-inset: 16px;
@@ -939,6 +946,12 @@ html.lenis body { height: auto; }
 
 /* Desktop : une carte active (large, avec photo), l’autre en retrait */
 @media (min-width: 992px) {
+  /* Cinq prestations ou plus : lignes resserrées pour tenir dans la hauteur fixe de la carte */
+  .univers-card__list:has(> :nth-child(5)) .univers-card__item {
+    min-height: calc(var(--motif-size) + 32px);
+    padding-block: 16px;
+  }
+
   .univers-card:not(.is-active) {
     flex-grow: 322; /* 410px – padding */
     opacity: 0.5;
@@ -2547,6 +2560,14 @@ html.lenis body { height: auto; }
 
 .prestation__cta { margin-top: 16px; }
 
+/* Deux boutons côte à côte (ex. « Découvrir les perruques » + catalogue) */
+.prestation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
 /* Desktop (JS) : la prestation au centre de l’écran est mise en avant */
 @media (min-width: 992px) {
   .prestations__body.is-enhanced .prestation__content {
@@ -2867,11 +2888,14 @@ html.lenis body { height: auto; }
    Pages prestation : gabarit commun
    head-spa.html, drainage-lymphatique.html, perruques-protheses-capillaires.html,
    complements-capillaires.html, tricopigmentation.html, areole-mammaire-3d.html,
-   dermopigmentation-correctrice.html, dermographie-sourcils-yeux.html
+   dermopigmentation-correctrice.html, dermographie-sourcils-yeux.html,
+   prothese-mammaire-externe.html
    Une seule structure HTML pour toutes les prestations (modèle de collection
    CMS) : seuls les contenus changent d’une page à l’autre. Les listes acceptent
    un nombre d’éléments variable ; les numéros des étapes et des possibilités
    sont générés en CSS (aucun champ à saisir).
+   Section facultative : « Lingerie adaptée » (.svc-lingerie, 06 bis), entre
+   les possibilités et l’accompagnement (prothese-mammaire-externe.html).
    Hero, « besoin », polaroïd, FAQ, CTA et footer réutilisent les composants
    existants. Animations : prestation.js (en plus de main.js et soin.js).
    ========================================================================== */
@@ -2910,6 +2934,15 @@ html.lenis body { height: auto; }
 }
 
 .svc-breadcrumb a:focus-visible { outline-color: var(--typography-on-dark); }
+
+/* Hero : mention facultative sous le bouton (ex. « Établissement conventionné… ») */
+.svc-hero__note {
+  margin-top: -8px;
+  font-size: var(--font-size-s);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--typography-secondary-on-dark);
+}
 
 /* 02 — Pour qui : titre à gauche, situations à droite (liste à puces-motifs) */
 .svc-split {
@@ -3151,6 +3184,13 @@ html.lenis body { height: auto; }
   line-height: 1.2;
 }
 
+/* Bouton facultatif sous les cartes (ex. catalogue des perruques, lien externe) */
+.svc-options__more {
+  display: flex;
+  justify-content: center;
+  padding-top: 48px;
+}
+
 /* 07 — Accompagnement : polaroïd de Cécile + texte (gabarit « approche ») */
 .svc-care .approche__body { padding: 128px var(--gutter); }
 
@@ -3237,6 +3277,31 @@ html.lenis body { height: auto; }
   outline-offset: 4px;
 }
 
+/* 06 bis — Lingerie adaptée (section facultative) : en-tête, détails au format
+   des étapes (.svc-steps__list, numéros générés), conclusion centrée + bouton.
+   Fond clair, entre les possibilités (fond secondaire) et l’accompagnement. */
+.svc-lingerie { padding: 64px 0 128px; }
+
+.svc-lingerie__subtitle {
+  padding: 48px var(--gutter) 0;
+  text-align: center;
+}
+
+/* Titres sur deux lignes équilibrées (pas de mot seul en fin de titre) */
+.svc-lingerie__subtitle,
+.svc-lingerie__outro .h3 { text-wrap: balance; }
+
+.svc-lingerie__outro {
+  max-width: calc(588px + 2 * var(--gutter));
+  margin: 96px auto 0;
+  padding-bottom: 0;
+}
+
+.svc-lingerie__cta { margin-top: 8px; }
+
+/* Deux fonds clairs qui se suivent : pas de double marge */
+.svc-lingerie + .svc-care .approche__body { padding-top: 32px; }
+
 @media (prefers-reduced-motion: reduce) {
   .svc-breadcrumb a,
   .svc-related-card__media img { transition: none; }
@@ -3298,11 +3363,22 @@ html.lenis body { height: auto; }
   }
 
   .svc-related-card { min-height: 440px; }
+
+  .svc-lingerie { padding-bottom: 96px; }
+
+  .svc-lingerie__outro { margin-top: 72px; }
 }
 
 /* Mobile */
 @media (max-width: 767px) {
   .svc-intro__br { display: inline; }
+
+  /* Hero : second bouton facultatif (ex. catalogue) empilé sous le premier */
+  .svc-hero .about-hero__actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
 
   .svc-split { padding: 72px var(--gutter) 32px; }
 
@@ -3339,6 +3415,14 @@ html.lenis body { height: auto; }
   .svc-options__list,
   .svc-options__list:has(> :nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr); }
 
+  .svc-options__more { padding-top: 32px; }
+
+  .svc-options__more .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
   .svc-option {
     gap: 32px;
     min-height: 0;
@@ -3358,4 +3442,926 @@ html.lenis body { height: auto; }
     min-height: 400px;
     padding: 24px;
   }
+
+  .svc-lingerie { padding: 48px 0 72px; }
+
+  .svc-lingerie__subtitle { padding-top: 32px; }
+
+  .svc-lingerie__outro { margin-top: 56px; }
+}
+
+/* ==========================================================================
+   Page « Carte cadeau » (carte-cadeau.html)
+   Formulaire en 4 étapes : reprend la carte encadrée de la page contact
+   (.contact-card*), complétée des classes « gift- ». Les lignes de la grille
+   sont dessinées par l’écart de 1px entre cellules (fond terracotta du parent).
+   .gift-3d : carte de la maquette Figma (recto/verso) en 3D, avec un léger
+   reflet de lumière. Scripts : cadeau.js (formulaire, rotation de la carte) et
+   cadeau-papier.js (texture papier du verso, shader WebGPU).
+   ========================================================================== */
+.gift {
+  --gift-hover: color-mix(in srgb, var(--typography-primary) 7%, var(--background-primary));
+  --gift-invalid: color-mix(in srgb, var(--typography-primary) 13%, var(--background-primary));
+  position: relative;
+  padding: 64px var(--gutter) calc(128px + var(--band-size));
+}
+
+.gift [hidden] { display: none !important; }
+
+.gift__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 600px;
+  margin: 0 auto 80px;
+}
+
+.gift__lead {
+  font-size: var(--font-size-m);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: var(--typography-secondary);
+}
+
+.gift__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 480px) 480px;
+  justify-content: center;
+  align-items: start;
+  gap: 64px 112px;
+}
+
+/* Carte figée pendant que le formulaire défile */
+.gift__preview {
+  position: sticky;
+  top: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+
+.gift__side {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  min-width: 0;
+}
+
+/* --- Pile : la carte 3D et, si l’on en commande plusieurs, jusqu’à deux copies derrière --- */
+.gift-stack {
+  position: relative;
+  width: clamp(240px, calc((100svh - 300px) * 0.8), 420px);
+  max-width: 100%;
+  aspect-ratio: 1211.023 / 1515.402; /* format de la maquette */
+}
+
+.gift-stack__qty {
+  position: absolute;
+  z-index: 2;
+  top: -16px;
+  right: -16px;
+  min-width: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--typography-primary);
+  background: var(--background-primary);
+  font-family: var(--font-primary);
+  font-weight: 300;
+  font-size: var(--font-size-l);
+  line-height: 1;
+  text-align: center;
+}
+
+/* --- Carte en 3D : recto, verso et quatre tranches (cadeau.js pilote la rotation) --- */
+.gift-3d {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  perspective: 1600px;
+  touch-action: pan-y; /* glisser à l’horizontale fait tourner la carte, la page défile toujours */
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gift-3d.is-dragging { cursor: grabbing; }
+
+/* Ombre portée : s’étire et se décale selon l’inclinaison */
+.gift-3d__shadow {
+  position: absolute;
+  left: -6.6%;
+  right: -6.6%;
+  bottom: -9.1%;
+  height: 14.1%;
+  background: radial-gradient(closest-side, rgb(37 18 14 / 0.225), rgb(37 18 14 / 0));
+  filter: blur(11.3px);
+  opacity: 0.9;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.gift-3d__card {
+  --t: 5px; /* épaisseur */
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.gift-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: inline-size;
+  isolation: isolate;
+  background: #efe5d7;
+  box-shadow: 0 0 0 0.5px rgb(37 18 14 / 0.08), 0 34px 56.6px -39.6px rgb(37 18 14 / 0.275);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.gift-face--front { transform: translateZ(calc(var(--t) / 2)); }
+
+/* Cartes supplémentaires : copies du recto qui suivent l’inclinaison de la carte
+   (pas ses retournements) et s’ouvrent en éventail depuis le bas */
+.gift-3d__extra {
+  transform-origin: 50% 100%;
+  transform: translateZ(-4px); /* puis l’inclinaison de la carte, posée par cadeau.js */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.45s var(--ease-soft),
+    visibility 0s linear 0.45s,
+    rotate 0.7s var(--ease-soft),
+    translate 0.7s var(--ease-soft);
+}
+
+/* Dans l’ombre de la carte du dessus */
+.gift-3d__extra::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #25120e;
+  opacity: 0.1;
+}
+
+.gift-3d__extra--2 { transform: translateZ(-8px); }
+.gift-3d__extra--2::after { opacity: 0.18; }
+
+.gift-stack[data-qty="2"] .gift-3d__extra--1,
+.gift-stack[data-qty="3"] .gift-3d__extra--1 {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+  rotate: 4deg;
+  translate: 5px 0;
+}
+
+.gift-stack[data-qty="3"] .gift-3d__extra--2 {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+  rotate: -4deg;
+  translate: -5px 0;
+}
+.gift-face--back { transform: rotateY(180deg) translateZ(calc(var(--t) / 2)); }
+
+/* Tranches : la couleur du papier du verso, un peu plus claire en haut, plus sombre en bas */
+.gift-edge {
+  position: absolute;
+  background: #e6dccb;
+}
+
+.gift-edge--top,
+.gift-edge--bottom {
+  left: 0;
+  width: 100%;
+  height: var(--t);
+}
+
+.gift-edge--top {
+  top: calc(var(--t) / -2);
+  transform: rotateX(90deg);
+  background: #f4eee3;
+}
+
+.gift-edge--bottom {
+  top: calc(100% - var(--t) / 2);
+  transform: rotateX(-90deg);
+  background: #d5c8b3;
+}
+
+.gift-edge--left,
+.gift-edge--right {
+  top: 0;
+  width: var(--t);
+  height: 100%;
+  background: linear-gradient(180deg, #ece4d6, #dbcfbc);
+}
+
+.gift-edge--left {
+  left: calc(var(--t) / -2);
+  transform: rotateY(-90deg);
+}
+
+.gift-edge--right {
+  left: calc(100% - var(--t) / 2);
+  transform: rotateY(90deg);
+}
+
+/* Maquette Figma (1211 × 1515) : --u vaut 1 px de la maquette, à toutes les tailles */
+.gift-art {
+  --u: calc(100cqw / 1211.023);
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* le geste va à la carte, pas aux images (pas de glisser-déposer natif) */
+}
+
+.gift-art > * { position: absolute; }
+
+.gift-art__tapestry {
+  inset: 0;
+  overflow: hidden;
+}
+
+.gift-art__tapestry img {
+  position: absolute;
+  top: -12.32%;
+  left: -16.04%;
+  width: 132.12%;
+  height: 124.32%;
+  max-width: none;
+}
+
+.gift-art__medallion {
+  top: calc(1270.35 * var(--u));
+  left: calc(620.05 * var(--u));
+  width: calc(169.22 * var(--u));
+  height: calc(188.45 * var(--u));
+  transform: translateX(-50%);
+}
+
+/* Le SVG déborde de son cadre pour inclure son ombre */
+.gift-art__medallion img {
+  position: absolute;
+  top: -0.88%;
+  left: -0.98%;
+  width: 103.92%;
+  height: 103.52%;
+  max-width: none;
+}
+
+.gift-art__panel {
+  top: calc(216.52 * var(--u));
+  left: calc(240.98 * var(--u));
+  width: calc(758.142 * var(--u));
+  height: calc(460.618 * var(--u));
+  background: #f0e9d7;
+}
+
+.gift-art__logo {
+  left: calc(542.81 * var(--u));
+  width: calc(154.474 * var(--u));
+  height: calc(24 * var(--u));
+  max-width: none;
+}
+
+.gift-art__logo--front { top: calc(237.06 * var(--u)); }
+.gift-art__logo--back { top: calc(64.06 * var(--u)); }
+
+.gift-art__title,
+.gift-art__tagline {
+  font-family: var(--font-primary);
+  font-weight: 300;
+  color: var(--typography-primary);
+  text-align: center;
+  white-space: nowrap;
+  font-feature-settings: "case" 1;
+  transform: translateX(-50%);
+}
+
+.gift-art__title {
+  top: calc(301.82 * var(--u));
+  font-size: calc(144.531 * var(--u));
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: calc(1.66 * var(--u)) calc(1.66 * var(--u)) calc(3.321 * var(--u)) #25120e14;
+}
+
+.gift-art__title span { display: block; }
+
+.gift-art__title--front { left: calc(620.05 * var(--u)); }
+.gift-art__title--back { left: calc(619.55 * var(--u)); }
+
+.gift-art__tagline {
+  font-size: calc(26 * var(--u));
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.gift-art__tagline--front {
+  top: calc(620.59 * var(--u));
+  left: calc(620.55 * var(--u));
+}
+
+.gift-art__tagline--back {
+  top: calc(646.59 * var(--u));
+  left: calc(620.05 * var(--u));
+}
+
+/* Verso : canvas du shader papier (mêmes réglages que <ShaderFill>) */
+.gift-art__paper {
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  contain: size;
+  contain-intrinsic-size: 300px 150px;
+  pointer-events: none;
+}
+
+.gift-qr {
+  top: calc(1058.35 * var(--u));
+  left: calc(401.83 * var(--u));
+  width: calc(407 * var(--u));
+  height: calc(407 * var(--u));
+  overflow: hidden;
+}
+
+.gift-qr__part {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+.gift-qr__part--bg { inset: 0; width: 100%; height: 100%; }
+.gift-qr__part--modules { top: 1.67%; left: 1.67%; width: 96.667%; height: 96.667%; }
+.gift-qr__part--eye-tl,
+.gift-qr__part--eye-tr,
+.gift-qr__part--eye-bl { width: 23.333%; height: 23.333%; }
+.gift-qr__part--dot-tl,
+.gift-qr__part--dot-tr,
+.gift-qr__part--dot-bl { width: 10%; height: 10%; }
+.gift-qr__part--eye-tl { top: 1.67%; left: 1.67%; }
+.gift-qr__part--dot-tl { top: 8.33%; left: 8.33%; }
+.gift-qr__part--eye-tr { top: 1.67%; left: 75%; }
+.gift-qr__part--dot-tr { top: 8.33%; left: 81.67%; }
+.gift-qr__part--eye-bl { top: 75%; left: 1.67%; }
+.gift-qr__part--dot-bl { top: 81.67%; left: 8.33%; }
+
+/* Verso : grain de papier Canson 300 g en relief (textures neutres à 50 % de gris,
+   en lumière douce). Deux éclairages, mêlés selon l’angle par cadeau.js. */
+.gift-face__grain {
+  position: absolute;
+  inset: 0;
+  background: url("assets/carte-cadeau/canson-grain-gauche.webp") 0 0 / 46cqw auto repeat;
+  mix-blend-mode: soft-light;
+  opacity: 0.5;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* Chargées avec la page : différées, elles devenaient l’« élément principal »
+   mesuré par Chrome (LCP) en s’affichant après la tapisserie */
+.gift-face__grain--right { background-image: url("assets/carte-cadeau/canson-grain-droite.webp"); }
+
+/* Lumière : reflet blanc et ombrage selon l’angle. cadeau.js ne change que leur
+   transform et leur opacité, ce que le navigateur compose sans repeindre la carte. */
+.gift-face__glare,
+.gift-face__spot,
+.gift-face__sheen,
+.gift-face__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Reflet doux : disque centré sur la carte, que cadeau.js amène au point
+   d’éclairage. Calques à la taille juste de leur dégradé (mémoire graphique). */
+.gift-face__glare {
+  inset: auto;
+  top: calc(50% - 60cqw);
+  left: calc(50% - 60cqw);
+  width: 120cqw;
+  height: 120cqw;
+  background: radial-gradient(
+    circle closest-side,
+    rgb(255 255 255 / 0.6) 0%,
+    rgb(255 255 255 / 0.12) 51%,
+    rgb(255 255 255 / 0) 100%
+  );
+  mix-blend-mode: soft-light;
+  opacity: 0.6;
+  will-change: transform, opacity;
+}
+
+/* Brillance du recto : tache de lumière au point d’éclairage… */
+.gift-face__spot {
+  inset: auto;
+  top: calc(50% - 47cqw);
+  left: calc(50% - 47cqw);
+  width: 94cqw;
+  height: 94cqw;
+  background: radial-gradient(
+    circle closest-side,
+    rgb(255 255 255 / 0.8) 0%,
+    rgb(255 255 255 / 0.3) 30%,
+    rgb(255 255 255 / 0) 100%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.4;
+  will-change: transform, opacity;
+}
+
+/* … et bande brillante qui glisse en travers de la carte quand elle tourne */
+.gift-face__sheen {
+  background: linear-gradient(115deg, rgb(255 255 255 / 0) 18.2%, rgb(255 255 255 / 0.75) 43.2%, rgb(255 255 255 / 0.18) 59.1%, rgb(255 255 255 / 0) 81.8%);
+  mix-blend-mode: screen;
+  opacity: 0.4;
+  will-change: transform, opacity;
+}
+
+.gift-face__shade {
+  background: #25120e;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.gift-3d:focus { outline: none; }
+.gift-3d:focus-visible { outline: 1px solid var(--typography-primary); outline-offset: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gift-3d { cursor: pointer; }
+}
+
+/* --- Récapitulatif sous le formulaire --- */
+.gift-recap {
+  border-top: 1px solid var(--stroke-primary);
+}
+
+.gift-recap__row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--typography-tertiary);
+  font-size: var(--font-size-s);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.gift-recap dt {
+  font-size: var(--font-size-xs);
+  color: var(--typography-secondary);
+}
+
+.gift-recap dd {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.gift-recap__row--total { border-bottom: 0; }
+
+.gift-recap__row--total dd {
+  font-family: var(--font-primary);
+  font-weight: 300;
+  font-size: var(--font-size-xl);
+  line-height: 1;
+}
+
+/* --- Formulaire : carte encadrée de la page contact, hauteur libre --- */
+.gift-form { min-height: 0; }
+.gift-form .contact-card__wrap { min-height: 0; }
+
+/* Filets verticaux du cadre toujours au-dessus des cases : les choix
+   (position: relative) et les étapes animées passaient par-dessus le filet gauche */
+.gift-form .contact-card__body::before,
+.gift-form .contact-card__body::after { z-index: 2; }
+
+.gift-form__header {
+  gap: 16px;
+  padding-top: 40px;
+  margin-bottom: 32px;
+}
+
+/* Progression */
+.gift-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  border-top: 1px solid var(--typography-primary);
+  background: var(--typography-primary);
+  list-style: none;
+}
+
+.gift-steps li {
+  display: flex;
+  background: var(--background-primary);
+}
+
+.gift-steps__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 2px;
+  font-size: var(--font-size-xs);
+  line-height: 1.2;
+  transition: background-color 0.2s var(--ease-soft), color 0.2s var(--ease-soft);
+}
+
+.gift-steps__num {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-s);
+}
+
+.gift-steps__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gift-steps__item:disabled {
+  color: var(--typography-tertiary);
+  cursor: default;
+}
+
+.gift-steps__item:not(:disabled):not([aria-current]):hover { background: var(--gift-hover); }
+
+.gift-steps__item[aria-current="step"] {
+  background: var(--typography-primary);
+  color: var(--buttons-primary-content);
+  cursor: default;
+}
+
+.gift-steps__item:focus-visible { outline-offset: -5px; }
+.gift-steps__item[aria-current="step"]:focus-visible { outline-color: var(--buttons-primary-content); }
+
+/* Étapes */
+.gift-step {
+  min-width: 0;
+  border: 0;
+}
+
+.gift-step:focus,
+.gift-done:focus { outline: none; }
+
+.gift-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  border-top: 1px solid var(--typography-primary);
+  background: var(--typography-primary);
+}
+
+.gift-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gift-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.gift-grid > * { background: var(--background-primary); }
+
+/* Choix (montants, destinataire) : boutons radio en cellules */
+.gift-choice {
+  position: relative;
+  display: flex;
+  cursor: pointer;
+}
+
+.gift-choice input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.gift-choice__label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 12px 8px;
+  font-size: var(--font-size-s);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-align: center;
+  transition: background-color 0.2s var(--ease-soft), color 0.2s var(--ease-soft);
+}
+
+.gift-choice__label--amount {
+  font-family: var(--font-primary);
+  font-weight: 300;
+  font-size: var(--font-size-l);
+}
+
+.gift-choice:hover .gift-choice__label { background: var(--gift-hover); }
+
+.gift-choice input:checked + .gift-choice__label {
+  background: var(--typography-primary);
+  color: var(--buttons-primary-content);
+}
+
+.gift-choice input:focus-visible + .gift-choice__label {
+  outline: 1px solid currentColor;
+  outline-offset: -5px;
+}
+
+/* Champs : libellé visible au-dessus de la saisie */
+.gift-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 60px;
+  padding: 10px 12px 8px;
+  text-align: center;
+  transition: background-color 0.2s var(--ease-soft);
+}
+
+.gift-grid > .gift-field:hover,
+.gift-grid > .gift-field:focus-within { background: var(--gift-hover); }
+
+.gift-grid > .gift-field.is-invalid { background: var(--gift-invalid); }
+
+.gift-grid > .gift-field--static { background: var(--background-primary); }
+
+.gift-field__label {
+  font-size: var(--font-size-xs);
+  line-height: 1.2;
+  color: var(--typography-secondary);
+}
+
+.gift-field.is-invalid .gift-field__label { color: var(--typography-primary); }
+
+.gift-field__hint {
+  font-size: var(--font-size-xs);
+  line-height: 1.2;
+  color: var(--typography-tertiary);
+}
+
+.gift-field__input {
+  width: 100%;
+  padding: 3px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-secondary);
+  font-size: var(--font-size-s);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: var(--typography-primary);
+  font-feature-settings: "case" 1;
+  appearance: none;
+  outline: none;
+}
+
+.gift-field__input::placeholder {
+  color: var(--typography-primary);
+  opacity: 0.45;
+}
+
+.gift-field__input[type="number"] { appearance: textfield; }
+
+.gift-field__input::-webkit-inner-spin-button,
+.gift-field__input::-webkit-outer-spin-button,
+.gift-qty__input::-webkit-inner-spin-button,
+.gift-qty__input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.gift-field__input::-webkit-date-and-time-value { text-align: center; }
+
+.gift-field__input::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+.gift-field__select {
+  text-align-last: center;
+  cursor: pointer;
+}
+
+.gift-field__select option { color: var(--typography-primary); }
+
+.gift-field--message { align-items: stretch; }
+
+.gift-field__textarea {
+  min-height: 84px;
+  resize: none;
+}
+
+/* Quantité */
+.gift-qty {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+}
+
+.gift-qty__btn {
+  font-family: var(--font-primary);
+  font-weight: 300;
+  font-size: var(--font-size-l);
+  line-height: 1;
+  transition: background-color 0.2s var(--ease-soft), color 0.2s var(--ease-soft);
+}
+
+.gift-qty__btn:hover:not(:disabled) { background: var(--gift-hover); }
+
+.gift-qty__btn:disabled {
+  color: var(--typography-tertiary);
+  cursor: default;
+}
+
+.gift-qty__btn:focus-visible { outline-offset: -5px; }
+
+.gift-qty__input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-primary);
+  font-weight: 300;
+  font-size: var(--font-size-l);
+  text-align: center;
+  color: var(--typography-primary);
+  appearance: textfield;
+}
+
+.gift-qty__input:focus-visible { outline-offset: -5px; }
+
+/* Note, total, erreur */
+.gift-form__note {
+  padding: 14px 8px;
+  border-top: 1px solid var(--typography-primary);
+  font-size: var(--font-size-xs);
+  line-height: 1.4;
+  text-align: center;
+  color: var(--typography-secondary);
+}
+
+.gift-total > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 8px;
+}
+
+.gift-total__label {
+  font-size: var(--font-size-xs);
+  line-height: 1.3;
+  text-align: center;
+  color: var(--typography-secondary);
+}
+
+.gift-total__value {
+  font-family: var(--font-primary);
+  font-weight: 300;
+  font-size: var(--font-size-xl);
+}
+
+.gift-form__error {
+  padding: 12px 8px;
+  border-top: 1px solid var(--typography-primary);
+  background: var(--gift-invalid);
+  font-size: var(--font-size-xs);
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* Fin */
+.gift-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px 12px 48px;
+  border-top: 1px solid var(--typography-primary);
+  text-align: center;
+}
+
+.gift-done__title {
+  font-family: var(--font-primary);
+  font-weight: 300;
+  font-size: var(--font-size-2xl);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.gift-done__text {
+  max-width: 30ch;
+  font-size: var(--font-size-s);
+  line-height: 1.4;
+  color: var(--typography-secondary);
+}
+
+.gift-done__restart { margin-top: 8px; }
+
+.gift-form.is-done .gift-steps__item:disabled { color: var(--typography-primary); }
+.gift-form.is-done .contact-card__body { border-bottom: 0; }
+.gift-form.is-done .contact-card__body::before,
+.gift-form.is-done .contact-card__body::after { bottom: 0; }
+
+/* Navigation : Retour / Continuer (ou Valider) */
+.gift-form__nav {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 1px;
+  background: var(--typography-primary);
+}
+
+.gift-form__btn {
+  min-height: 60px;
+  padding: 12px;
+  font-family: var(--font-primary);
+  font-weight: 300;
+  font-size: var(--font-size-l);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  transition: background-color 0.2s var(--ease-soft), color 0.2s var(--ease-soft);
+}
+
+.gift-form__btn--back { background: var(--background-primary); }
+.gift-form__btn--back:hover { background: var(--gift-hover); }
+
+.gift-form__btn--next {
+  background: #86946b;
+  color: var(--buttons-primary-content);
+}
+
+.gift-form__btn--next:hover { background: color-mix(in srgb, #86946b 88%, #fff); }
+
+.gift-form__btn:focus-visible { outline-offset: -5px; }
+.gift-form__btn--next:focus-visible { outline-color: var(--buttons-primary-content); }
+
+/* FAQ : suit la frise de la section carte cadeau */
+.gift + .faq { padding-top: calc(128px - var(--band-inset)); }
+
+/* Tablette : formulaire sous la carte */
+@media (max-width: 1100px) {
+  .gift__layout {
+    grid-template-columns: minmax(0, 480px);
+    gap: 56px;
+  }
+
+  .gift__preview { position: static; }
+
+  .gift-stack { width: min(380px, 78vw); }
+}
+
+@media (max-width: 767px) {
+  .gift { padding: 48px var(--gutter) calc(72px + var(--band-size)); }
+
+  .gift__head { margin-bottom: 48px; }
+
+  .gift__layout { gap: 40px; }
+
+  .gift__preview { gap: 44px; }
+
+  .gift-stack { width: min(300px, 74vw); }
+
+
+  .gift-stack__qty {
+    top: -12px;
+    right: -12px;
+    min-width: 38px;
+    padding: 6px 8px;
+    font-size: var(--font-size-m);
+  }
+
+  .gift-form__header {
+    padding-top: 32px;
+    margin-bottom: 24px;
+  }
+
+  /* Intitulés resserrés pour tenir dans les 4 cellules */
+  .gift-steps__item { padding: 10px 0; }
+
+  .gift-steps__label {
+    font-size: 10px;
+    letter-spacing: -0.02em;
+  }
+
+  .gift-form__btn { font-size: var(--font-size-m); }
+
+  .gift-grid--stack { grid-template-columns: minmax(0, 1fr); }
+
+  /* 16px : évite le zoom automatique d’iOS sur les champs */
+  .gift-field__input { font-size: var(--font-size-m); }
+
+  .gift-recap__row { grid-template-columns: 96px minmax(0, 1fr); }
+
+  .gift + .faq { padding-top: calc(72px - var(--band-inset)); }
 }

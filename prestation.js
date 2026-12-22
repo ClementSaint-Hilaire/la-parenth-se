@@ -2,7 +2,8 @@
    La Parenthèse — Pages prestation (gabarit commun, classes « svc- »)
    head-spa.html, drainage-lymphatique.html, perruques-protheses-capillaires.html,
    complements-capillaires.html, tricopigmentation.html, areole-mammaire-3d.html,
-   dermopigmentation-correctrice.html, dermographie-sourcils-yeux.html
+   dermopigmentation-correctrice.html, dermographie-sourcils-yeux.html,
+   prothese-mammaire-externe.html
    Complète main.js (menu, frises pleine largeur, FAQ, CTA, parallaxe,
    smooth scroll) et soin.js (hero, en-têtes [data-reveal], filet de motifs,
    texte révélé au scroll). Ne dépend d’aucun contenu : fonctionne quel que
