@@ -10,23 +10,42 @@
     el.replaceChildren(...Array.from({ length: count }, factory));
   }
 
-  /* ---------- Cadres des cartes savoir-faire (motif adouci, maquette) ---------- */
-  const MOTIF_SIZE = 27.134;
-  const MOTIF_STEP = 12.134; // 27.134 − 15px de chevauchement
+  /* ---------- Cadres des cartes savoir-faire (chaîne d’ellipses, maquette) ---------- */
+  const SKILL_MOTIF_STEP = 14.9; // pas d’origine à 44 %, ajusté pour tomber juste dans les angles
+
+  const SKILL_ELLIPSE = "M-4.4023 12.3471C6.3958 5.52798 19.8273 2.95412 25.5977 6.59821C31.3681 10.2423 27.2924 18.7244 16.4943 25.5435C5.69622 32.3626 -7.73524 34.9365 -13.5057 31.2924C-19.2761 27.6483 -15.2004 19.1662 -4.4023 12.3471Z";
+
+  // Un seul fond SVG par carte (au lieu d’une image par motif) : le tracé de
+  // assets/a-propos/frieze-motif-skill.svg, à 44 %, répété sur les quatre axes.
+  function cardFrame(width, height, axisX, axisY) {
+    const place = (length, start, at) => {
+      const count = Math.max(1, Math.round(length / SKILL_MOTIF_STEP));
+      const step = length / count;
+      return Array.from({ length: count }, (_, i) => at((start + (i + 0.5) * step).toFixed(2))).join("");
+    };
+    const row = (y) => place(width - 2 * axisX, axisX, (x) => `<use href="#m" transform="translate(${x} ${y})"/>`);
+    const col = (x) => place(height - 2 * axisY, axisY, (y) => `<use href="#m" transform="translate(${x} ${y}) rotate(90)"/>`);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" fill="none" stroke="#A85335" stroke-width="3.2">
+      <defs><clipPath id="c"><path d="${SKILL_ELLIPSE}"/></clipPath>
+      <path id="e" clip-path="url(#c)" d="${SKILL_ELLIPSE}"/>
+      <g id="m"><g transform="scale(.44) translate(-6.046 -18.945)"><use href="#e"/><use href="#e" transform="matrix(-1 0 0 1 12.0923 0)"/></g></g></defs>
+      ${row(axisY)}${row(height - axisY)}${col(axisX)}${col(width - axisX)}</svg>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  }
 
   function fillCardFrames(scope) {
-    scope.querySelectorAll(".skill-card .frieze").forEach((frieze) => {
-      const vertical = frieze.matches(".frieze--left, .frieze--right");
-      const length = vertical ? frieze.clientHeight : frieze.clientWidth;
-      const count = Math.max(1, Math.floor((length - MOTIF_SIZE) / MOTIF_STEP) + 1);
-      fill(frieze, count, () => {
-        const img = document.createElement("img");
-        img.src = "assets/a-propos/frieze-motif-soft.svg";
-        img.width = 27.134;
-        img.height = 27.135;
-        img.alt = "";
-        return img;
-      });
+    let last = "";
+    let image = "";
+    const cards = Array.from(scope.querySelectorAll(".skill-card"));
+    const sizes = cards.map((card) => {
+      const style = getComputedStyle(card);
+      return [parseFloat(style.width), parseFloat(style.height), parseFloat(style.getPropertyValue("--axis-x")), parseFloat(style.getPropertyValue("--axis-y"))];
+    });
+    cards.forEach((card, i) => {
+      const key = sizes[i].join();
+      if (key !== last) image = cardFrame(...sizes[i]);
+      last = key;
+      card.style.backgroundImage = image;
     });
   }
 
@@ -168,7 +187,10 @@
       if (window.innerWidth === lastWidth) return;
       lastWidth = window.innerWidth;
       clearTimeout(timer);
-      timer = setTimeout(build, 200);
+      timer = setTimeout(() => {
+        fillCardFrames(skills); // la taille des cartes change sur mobile
+        build();
+      }, 200);
     });
   }
 
@@ -243,12 +265,11 @@
     gsap.from(".about-hero__content > *", {
       autoAlpha: 0,
       y: 24,
-      filter: "blur(8px)",
       duration: 1.2,
       stagger: 0.12,
       delay: 0.2,
       ease: "power3.out",
-      clearProps: "opacity,visibility,transform,filter",
+      clearProps: "opacity,visibility,transform",
     });
     // Polaroïds : chacun entre à son tour, piloté par le scroll (gauche, droite, gauche…)
     gsap.utils.toArray(".story .polaroid").forEach((card) => {
@@ -256,9 +277,9 @@
       const rotation = right ? 2 : -3; // inclinaison de la maquette
       gsap.fromTo(
         card,
-        { autoAlpha: 0, y: 140, x: right ? 40 : -40, rotation: rotation + (right ? 8 : -8), scale: 0.9, filter: "blur(10px)" },
+        { autoAlpha: 0, y: 140, x: right ? 40 : -40, rotation: rotation + (right ? 8 : -8), scale: 0.9 },
         {
-          autoAlpha: 1, y: 0, x: 0, rotation, scale: 1, filter: "blur(0px)",
+          autoAlpha: 1, y: 0, x: 0, rotation, scale: 1,
           ease: "power2.out",
           scrollTrigger: { trigger: card, start: "top 100%", end: "top 60%", scrub: 0.8 },
         }
@@ -269,10 +290,9 @@
       gsap.from(el, {
         autoAlpha: 0,
         y: 40,
-        filter: "blur(8px)",
         duration: 1.2,
         ease: "power3.out",
-        clearProps: "opacity,visibility,transform,filter",
+        clearProps: "opacity,visibility,transform",
         scrollTrigger: { trigger: el, start: "top 88%", once: true },
       });
     });

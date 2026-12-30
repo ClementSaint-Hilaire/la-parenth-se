@@ -46,11 +46,10 @@
     gsap.from(targets, {
       autoAlpha: 0,
       y: 24,
-      filter: "blur(6px)",
       duration: 1,
       stagger: 0.12,
       ease: "power3.out",
-      clearProps: "opacity,visibility,transform,filter",
+      clearProps: "opacity,visibility,transform",
       scrollTrigger: { trigger, start: "top 85%", once: true },
       ...vars,
     });

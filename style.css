@@ -166,7 +166,6 @@ html.lenis body { height: auto; }
 
 .h1 .word {
   display: inline-block;
-  will-change: transform, opacity, filter;
 }
 
 .h2 {
@@ -382,28 +381,23 @@ html.lenis body { height: auto; }
 /* ==========================================================================
    Frise décorative (bandeaux de la home)
    ========================================================================== */
+/* Un seul fond par bandeau (331 motifs, 4017px, puis répétition) : bien plus léger
+   qu’une image par motif. « odd » : un motif au centre ; « even » : un croisement. */
 .frieze-band {
   position: absolute;
   left: 0;
   right: 0;
   height: var(--band-size);
-  display: flex;
-  justify-content: center;
-  overflow: hidden;
+  background: url("assets/frieze-band.svg") 50% 0 / auto 100% repeat-x;
   pointer-events: none;
+}
+
+.frieze-band[data-frieze="even"] {
+  background-position-x: calc(50% + var(--band-step) / 2);
 }
 
 .frieze-band--top { top: 0; }
 .frieze-band--bottom { bottom: 0; z-index: 2; }
-
-.frieze-band__motif {
-  flex: none;
-  width: var(--band-size);
-  height: var(--band-size);
-  margin-right: calc(var(--band-step) - var(--band-size));
-}
-
-.frieze-band__motif:last-child { margin-right: 0; }
 
 /* ==========================================================================
    Panels (image + about)
@@ -431,6 +425,14 @@ html.lenis body { height: auto; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Copie déjà floutée de la photo (ajoutée par main.js) : le flou de la dissolution
+   se joue en fondu, sans filtre à recalculer à chaque image */
+.visual__img--blur {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
 }
 
 .panel--about .panel__body {
@@ -479,7 +481,7 @@ html.lenis body { height: auto; }
 
 .immersion.is-immersive .visual__img,
 .immersion.is-immersive [data-about] {
-  will-change: opacity, transform, filter;
+  will-change: opacity, transform;
 }
 
 /* Masque l'intro avant que GSAP ne prenne la main (évite le flash) */
@@ -1177,6 +1179,37 @@ html.lenis body { height: auto; }
   right: 22px;
 }
 
+/* Variante « Et si vous preniez un moment pour vous ? » : treillis de chevrons,
+   dessiné par main.js. Les quatre côtés sont coupés en onglet et se rejoignent aux angles. */
+.cta__frame--bold {
+  --motif-size: 26px; /* épaisseur de la frise */
+  --miter: calc(var(--motif-size) - 0.4px); /* léger recouvrement : pas de filet visible dans l’angle */
+  padding: 94px 56px;
+}
+
+.cta__frame--bold .frieze--top,
+.cta__frame--bold .frieze--bottom {
+  left: 0;
+  right: 0;
+}
+
+.cta__frame--bold .frieze--top { clip-path: polygon(0 0, 100% 0, calc(100% - var(--miter)) 100%, var(--miter) 100%); }
+.cta__frame--bold .frieze--bottom { clip-path: polygon(var(--miter) 0, calc(100% - var(--miter)) 0, 100% 100%, 0 100%); }
+.cta__frame--bold .frieze--left { clip-path: polygon(0 0, 100% var(--miter), 100% calc(100% - var(--miter)), 0 100%); }
+.cta__frame--bold .frieze--right { clip-path: polygon(0 var(--miter), 100% 0, 100% 100%, 0 calc(100% - var(--miter))); }
+
+.cta__frame--bold .frieze svg {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: 100%;
+}
+
+.cta__frame--bold .frieze path {
+  fill: none;
+  stroke: var(--typography-on-dark);
+}
+
 .cta__content {
   display: flex;
   flex-direction: column;
@@ -1223,6 +1256,11 @@ html.lenis body { height: auto; }
   }
 
   .cta__frame {
+    padding: 72px 40px;
+  }
+
+  .cta__frame--bold {
+    --motif-size: 20px;
     padding: 72px 40px;
   }
 
@@ -1542,7 +1580,7 @@ html.lenis body { height: auto; }
 .navbar--overlay .navbar__menu { color: var(--typography-on-dark); }
 .navbar--overlay .navbar__burger-line { stroke: var(--typography-on-dark); }
 .navbar--overlay .navbar__menu:focus-visible { outline-color: var(--typography-on-dark); }
-.navbar--overlay .navbar__cta { color: var(--buttons-light-content); }
+.navbar--overlay .navbar__cta { color: #fff; }
 
 /* Une fois la photo quittée : retour aux couleurs sombres sur fond clair */
 .navbar--overlay.is-scrolled .navbar__menu { color: var(--typography-primary); }
@@ -1768,8 +1806,10 @@ html.lenis body { height: auto; }
   list-style: none;
 }
 
+/* Cadre de motifs : fond SVG généré par about.js, centré sur ces axes */
 .skill-card {
-  --frieze-inset: 0px;
+  --axis-x: 9px;
+  --axis-y: 14px;
   position: relative;
   flex: none;
   width: 370px;
@@ -1778,24 +1818,9 @@ html.lenis body { height: auto; }
   background: var(--background-secondary);
 }
 
-.skill-card .frieze--top,
-.skill-card .frieze--bottom {
-  left: -4.525px;
-  right: -4.525px;
-}
-
-.skill-card .frieze--left,
-.skill-card .frieze--right {
-  top: 2.155px;
-  bottom: 2.155px;
-}
-
-.skill-card .frieze--left { left: -4.516px; }
-.skill-card .frieze--right { right: -5px; }
-
 .skill-card__label {
   position: absolute;
-  inset: calc(var(--motif-size) + 9px) 32px;
+  inset: 28px 23px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1988,7 +2013,6 @@ html.lenis body { height: auto; }
   }
 
   .skill-card__label {
-    inset: calc(var(--motif-size) + 9px) 24px;
     font-size: 18px;
   }
 
@@ -2099,11 +2123,9 @@ html.lenis body { height: auto; }
   height: 100%;
 }
 
+/* Un seul fond par côté ; --frieze-shift (posé en JS) règle le raccord aux angles */
 .contact-card__frieze {
   position: absolute;
-  display: flex;
-  justify-content: center;
-  overflow: hidden;
   pointer-events: none;
 }
 
@@ -2112,6 +2134,7 @@ html.lenis body { height: auto; }
   left: 0;
   right: 0;
   height: 13.307px;
+  background: url("assets/contact/frise-horizontale.svg") calc(50% + var(--frieze-shift, 0px)) 0 repeat-x;
 }
 
 .contact-card__frieze--top { top: 5.78px; }
@@ -2122,41 +2145,11 @@ html.lenis body { height: auto; }
   top: 0;
   bottom: 0;
   width: 13.307px;
-  flex-direction: column;
+  background: url("assets/contact/frise-verticale.svg") 0 calc(50% + var(--frieze-shift, 0px)) repeat-y;
 }
 
 .contact-card__frieze--left { left: 5.78px; }
 .contact-card__frieze--right { right: 6.91px; }
-
-/* Motif vertical (13.3 × 27.1), couché sur les bandeaux haut/bas */
-.contact-card__motif {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 13.307px;
-  height: var(--motif-size);
-}
-
-.contact-card__motif:not(:last-child) { margin-bottom: calc(var(--motif-step) - var(--motif-size)); }
-
-.contact-card__frieze--top .contact-card__motif,
-.contact-card__frieze--bottom .contact-card__motif {
-  width: var(--motif-size);
-  height: 13.307px;
-  margin-bottom: 0;
-}
-
-.contact-card__frieze--top .contact-card__motif:not(:last-child),
-.contact-card__frieze--bottom .contact-card__motif:not(:last-child) {
-  margin-right: calc(var(--motif-step) - var(--motif-size));
-}
-
-.contact-card__frieze--top img,
-.contact-card__frieze--bottom img {
-  flex: none;
-  transform: rotate(-90deg);
-}
 
 /* Cadre intérieur */
 .contact-card__wrap {
@@ -2362,8 +2355,9 @@ html.lenis body { height: auto; }
 .is-parallax {
   scale: 1.12; /* marge de 6 % de chaque côté pour un décalage de ±5 % */
   translate: 0 calc(var(--parallax, 0) * 5%);
-  will-change: translate;
 }
+
+.is-parallax.is-parallax-live { will-change: translate; }
 
 .is-parallax-position {
   object-position: 50% calc(50% + var(--parallax, 0) * 15%);

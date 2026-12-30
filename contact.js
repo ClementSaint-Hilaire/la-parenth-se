@@ -11,26 +11,14 @@
   const MOTIF_STEP = 12.134;
   const friezes = form.querySelectorAll(".contact-card__frieze");
 
-  function createMotif() {
-    const slot = document.createElement("span");
-    slot.className = "contact-card__motif";
-    const img = document.createElement("img");
-    img.src = "assets/contact/motif.svg";
-    img.width = 13.3071;
-    img.height = 27.1345;
-    img.alt = "";
-    slot.append(img);
-    return slot;
-  }
-
   function fillFriezes() {
     friezes.forEach((frieze) => {
       const vertical = frieze.matches(".contact-card__frieze--left, .contact-card__frieze--right");
       const length = vertical ? frieze.clientHeight : frieze.clientWidth;
       // +2 : les bandeaux débordent légèrement aux angles, comme sur la maquette
       const count = Math.max(1, Math.ceil((length - MOTIF_SIZE) / MOTIF_STEP) + 2);
-      if (frieze.childElementCount === count) return;
-      frieze.replaceChildren(...Array.from({ length: count }, createMotif));
+      // Fond unique centré (style.css) : un motif au centre si le nombre est impair, un croisement sinon
+      frieze.style.setProperty("--frieze-shift", count % 2 ? "0px" : `${MOTIF_STEP / 2}px`);
     });
   }
 
@@ -61,7 +49,7 @@
       const fields = form.querySelectorAll(".contact-card__row, .contact-card__cell--message");
       const footer = form.querySelector(".contact-card__footer");
       const infos = document.querySelectorAll(".contact-hero__infos > *");
-      const bandMotifs = document.querySelectorAll(".contact-hero .frieze-band__motif");
+      const bands = document.querySelectorAll(".contact-hero .frieze-band");
 
       gsap.set(navItems, { autoAlpha: 0, y: -10 });
       gsap.set(media, { autoAlpha: 0 });
@@ -69,9 +57,9 @@
       gsap.set(card, { y: 40 });
       gsap.set(cardBg, { autoAlpha: 0, scale: 0.96 });
       gsap.set(frame, { clipPath: "inset(0% 0% 100% 0%)" });
-      gsap.set([...header, ...fields, footer], { autoAlpha: 0, y: 14, filter: "blur(6px)" });
-      gsap.set(infos, { autoAlpha: 0, y: 12, filter: "blur(6px)" });
-      gsap.set(bandMotifs, { autoAlpha: 0, scale: 0.4 });
+      gsap.set([...header, ...fields, footer], { autoAlpha: 0, y: 14 });
+      gsap.set(infos, { autoAlpha: 0, y: 12 });
+      gsap.set(bands, { autoAlpha: 0, clipPath: "inset(0% 50% 0% 50%)" });
 
       document.documentElement.classList.remove("is-loading");
 
@@ -87,14 +75,12 @@
         .to(card, { y: 0, duration: 1.2 }, 0.25)
         .to(cardBg, { autoAlpha: 1, scale: 1, duration: 1 }, 0.25)
         .to(frame, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "expo.inOut" }, 0.5)
-        .to(header, { autoAlpha: 1, y: 0, filter: "blur(0px)", stagger: 0.1 }, 0.85)
-        .to(fields, { autoAlpha: 1, y: 0, filter: "blur(0px)", stagger: 0.08 }, 1)
-        .to(footer, { autoAlpha: 1, y: 0, filter: "blur(0px)" }, 1.2)
-        .to(infos, { autoAlpha: 1, y: 0, filter: "blur(0px)", stagger: 0.06, duration: 0.8 }, 1.25)
-        .to(bandMotifs, {
-          autoAlpha: 1, scale: 1, duration: 0.5, ease: "power2.out",
-          stagger: { each: 0.004, from: "center" },
-        }, 1.1);
+        .to(header, { autoAlpha: 1, y: 0, stagger: 0.1 }, 0.85)
+        .to(fields, { autoAlpha: 1, y: 0, stagger: 0.08 }, 1)
+        .to(footer, { autoAlpha: 1, y: 0 }, 1.2)
+        .to(infos, { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.8 }, 1.25)
+        .to(bands, { autoAlpha: 1, duration: 0.4 }, 1.1)
+        .to(bands, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: "power2.out" }, 1.1);
 
       intro.eventCallback("onComplete", () => {
         gsap.set([card, cardBg, frame, ...header, ...fields, footer, ...infos], { clearProps: "all" });

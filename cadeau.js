@@ -249,7 +249,7 @@
       swapTl.kill();
       swapTl = null;
       [...steps, done].forEach((el) => { el.hidden = el !== fromEl; });
-      gsap.set([...steps, done, panels], { clearProps: "opacity,visibility,transform,filter,height,overflow" });
+      gsap.set([...steps, done, panels], { clearProps: "opacity,visibility,transform,height,overflow" });
     }
 
     const finish = () => {
@@ -287,18 +287,18 @@
     });
 
     swapTl
-      .to(fromEl, { autoAlpha: 0, x: -24 * dir, filter: "blur(4px)", duration: 0.22, ease: "power2.in" })
+      .to(fromEl, { autoAlpha: 0, x: -24 * dir, duration: 0.22, ease: "power2.in" })
       .add(() => {
         fromEl.hidden = true;
-        gsap.set(fromEl, { clearProps: "opacity,visibility,transform,filter" });
+        gsap.set(fromEl, { clearProps: "opacity,visibility,transform" });
         toEl.hidden = false;
         finish();
       })
       .to(panels, { height: h1, duration: 0.45, ease: "power3.inOut" })
       .fromTo(toEl,
-        { autoAlpha: 0, x: 24 * dir, filter: "blur(4px)" },
-        { autoAlpha: 1, x: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out",
-          clearProps: "opacity,visibility,transform,filter" }, "<0.08");
+        { autoAlpha: 0, x: 24 * dir },
+        { autoAlpha: 1, x: 0, duration: 0.55, ease: "power3.out",
+          clearProps: "opacity,visibility,transform" }, "<0.08");
   }
 
   function goTo(index) {
@@ -445,25 +445,13 @@
   const MOTIF_STEP = 12.134;
   const friezes = $$(".contact-card__frieze");
 
-  function createMotif() {
-    const slot = document.createElement("span");
-    slot.className = "contact-card__motif";
-    const img = document.createElement("img");
-    img.src = "assets/contact/motif.svg";
-    img.width = 13.3071;
-    img.height = 27.1345;
-    img.alt = "";
-    slot.append(img);
-    return slot;
-  }
-
   function fillFriezes() {
     friezes.forEach((frieze) => {
       const vertical = frieze.matches(".contact-card__frieze--left, .contact-card__frieze--right");
       const length = vertical ? frieze.clientHeight : frieze.clientWidth;
       const count = Math.max(1, Math.ceil((length - MOTIF_SIZE) / MOTIF_STEP) + 2);
-      if (frieze.childElementCount === count) return;
-      frieze.replaceChildren(...Array.from({ length: count }, createMotif));
+      // Fond unique centré (style.css) : un motif au centre si le nombre est impair, un croisement sinon
+      frieze.style.setProperty("--frieze-shift", count % 2 ? "0px" : `${MOTIF_STEP / 2}px`);
     });
   }
 
@@ -764,9 +752,9 @@
     const inner = form.querySelectorAll(".gift-form__header > *, .gift-steps, .gift-step:not([hidden]) > .gift-grid, .gift-form__nav");
 
     gsap.set(navItems, { autoAlpha: 0, y: -10 });
-    if (badge.length) gsap.set(badge, { autoAlpha: 0, y: 12, filter: "blur(6px)" });
-    gsap.set(words, { autoAlpha: 0, yPercent: 40, filter: "blur(12px)" });
-    if (lead.length) gsap.set(lead, { autoAlpha: 0, y: 16, filter: "blur(6px)" });
+    if (badge.length) gsap.set(badge, { autoAlpha: 0, y: 12 });
+    gsap.set(words, { autoAlpha: 0, yPercent: 40 });
+    if (lead.length) gsap.set(lead, { autoAlpha: 0, y: 16 });
     gsap.set(stack, { autoAlpha: 0, y: 64 });
     card3d.intro.y = -55;
     card3d.intro.x = 22;
@@ -774,7 +762,7 @@
     gsap.set(form, { y: 40 });
     gsap.set(cardBg, { autoAlpha: 0, scale: 0.96 });
     gsap.set(frame, { clipPath: "inset(0% 0% 100% 0%)" });
-    gsap.set(inner, { autoAlpha: 0, y: 14, filter: "blur(6px)" });
+    gsap.set(inner, { autoAlpha: 0, y: 14 });
 
     document.documentElement.classList.remove("is-loading");
 
@@ -782,22 +770,22 @@
 
     intro
       .to(navItems, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.06 }, 0)
-      .to(words, { autoAlpha: 1, yPercent: 0, filter: "blur(0px)", duration: 1, stagger: 0.045 }, 0.2)
+      .to(words, { autoAlpha: 1, yPercent: 0, duration: 1, stagger: 0.045 }, 0.2)
       .to(stack, { autoAlpha: 1, y: 0, duration: 1.3 }, 0.6)
       .to(card3d.intro, { x: 0, y: 0, duration: 2.2, ease: "expo.out" }, 0.6)
       .to(recapRows, { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.7 }, 1)
       .to(form, { y: 0, duration: 1.2 }, 0.7)
       .to(cardBg, { autoAlpha: 1, scale: 1, duration: 1 }, 0.7)
       .to(frame, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "expo.inOut" }, 0.9)
-      .to(inner, { autoAlpha: 1, y: 0, filter: "blur(0px)", stagger: 0.07 }, 1.2);
+      .to(inner, { autoAlpha: 1, y: 0, stagger: 0.07 }, 1.2);
 
     // Surtitre et chapô : seulement s’ils sont présents dans la page
-    if (badge.length) intro.to(badge, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.8 }, 0.1);
-    if (lead.length) intro.to(lead, { autoAlpha: 1, y: 0, filter: "blur(0px)" }, 0.5);
+    if (badge.length) intro.to(badge, { autoAlpha: 1, y: 0, duration: 0.8 }, 0.1);
+    if (lead.length) intro.to(lead, { autoAlpha: 1, y: 0 }, 0.5);
 
     intro.eventCallback("onComplete", () => {
       const settled = [...badge, ...words, ...lead, stack, ...recapRows, form, cardBg, frame, ...inner].filter(Boolean);
-      gsap.set(settled, { clearProps: "opacity,visibility,transform,filter,clipPath" });
+      gsap.set(settled, { clearProps: "opacity,visibility,transform,clipPath" });
     });
 
     // On attend les polices pour éviter un saut de mise en page pendant l’intro

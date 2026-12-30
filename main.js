@@ -1,6 +1,8 @@
 /* ==========================================================================
    La Parenthèse — Animations (GSAP + ScrollTrigger + Lenis)
-   Mood : premium, bien-être → mouvements lents, fondus, flous qui se dissipent.
+   Mood : premium, bien-être → mouvements lents, fondus.
+   Fluidité : n’animer que transform, opacity et clip-path (pas de filter: blur(),
+   ni un élément par motif de frise).
    ========================================================================== */
 (function () {
   const root = document.documentElement;
@@ -12,39 +14,6 @@
     updateNavbar();
     window.addEventListener("scroll", updateNavbar, { passive: true });
   }
-
-  /* ---------- Frises : motifs qui se chevauchent, centrés ---------- */
-  const MOTIF_SRC = "assets/frieze-motif.svg";
-
-  function buildFriezes() {
-    const step = 12.1359;
-    const size = 27.1345;
-    document.querySelectorAll("[data-frieze]").forEach((el) => {
-      const parity = el.dataset.frieze === "odd" ? 1 : 0;
-      let count = Math.ceil((el.clientWidth + size * 2) / step);
-      if (count % 2 !== parity) count += 1;
-      if (el.childElementCount === count) return;
-
-      const frag = document.createDocumentFragment();
-      for (let i = 0; i < count; i++) {
-        const img = document.createElement("img");
-        img.src = MOTIF_SRC;
-        img.alt = "";
-        img.width = size;
-        img.height = size;
-        img.className = "frieze-band__motif";
-        frag.appendChild(img);
-      }
-      el.replaceChildren(frag);
-    });
-  }
-
-  buildFriezes();
-  let resizeTimer;
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(buildFriezes, 150);
-  });
 
   /* ---------- Sans GSAP : on affiche tout, sans animation ---------- */
   if (!window.gsap || !window.ScrollTrigger) {
@@ -79,7 +48,6 @@
       lenis.on("scroll", ScrollTrigger.update);
       const raf = (time) => lenis.raf(time * 1000);
       gsap.ticker.add(raf);
-      gsap.ticker.lagSmoothing(0);
       window.lenis = lenis; // utilisé par le menu pour bloquer le scroll
     }
 
@@ -98,19 +66,25 @@
 
     const visual = immersion.querySelector(".visual");
     const visualImg = immersion.querySelector(".visual__img");
+    // Photo déjà floutée, superposée : bien plus léger qu’un filter: blur() au scroll
+    const visualBlur = new Image();
+    visualBlur.src = "assets/hero-flou.webp";
+    visualBlur.alt = "";
+    visualBlur.className = "visual__img visual__img--blur";
+    visual.append(visualBlur);
     const aboutItems = immersion.querySelectorAll("[data-about]");
-    const motifs = () => document.querySelectorAll(".panel--visual .frieze-band__motif");
+    const bands = immersion.querySelectorAll(".panel--visual .frieze-band");
 
     /* ---------- 1. Intro (chargement) ---------- */
     gsap.set("[data-intro='nav'] .navbar__inner > *", { autoAlpha: 0, y: -10 });
-    gsap.set("[data-intro='badge']", { autoAlpha: 0, y: 12, filter: "blur(6px)" });
-    gsap.set(".h1 .word", { autoAlpha: 0, yPercent: 40, filter: "blur(12px)" });
-    gsap.set("[data-intro='lead']", { autoAlpha: 0, y: 16, filter: "blur(6px)" });
+    gsap.set("[data-intro='badge']", { autoAlpha: 0, y: 12 });
+    gsap.set(".h1 .word", { autoAlpha: 0, yPercent: 40 });
+    gsap.set("[data-intro='lead']", { autoAlpha: 0, y: 16 });
     gsap.set("[data-intro='action']", { autoAlpha: 0, y: 16 });
     gsap.set(visual, { clipPath: "inset(100% 0% 0% 0%)" });
     gsap.set(visualImg, { scale: 1.18 });
-    gsap.set(motifs(), { autoAlpha: 0, scale: 0.4 });
-    gsap.set(aboutItems, { autoAlpha: 0, scale: 0.92, filter: "blur(10px)" });
+    gsap.set(bands, { autoAlpha: 0, clipPath: "inset(0% 50% 0% 50%)" });
+    gsap.set(aboutItems, { autoAlpha: 0, scale: 0.92 });
 
     root.classList.remove("is-loading");
 
@@ -124,21 +98,20 @@
         autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.06,
       }, 0)
       .to("[data-intro='badge']", {
-        autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.8,
+        autoAlpha: 1, y: 0, duration: 0.8,
       }, 0.1)
       .to(".h1 .word", {
-        autoAlpha: 1, yPercent: 0, filter: "blur(0px)", duration: 1, stagger: 0.045,
+        autoAlpha: 1, yPercent: 0, duration: 1, stagger: 0.045,
       }, 0.2)
       .to("[data-intro='lead']", {
-        autoAlpha: 1, y: 0, filter: "blur(0px)",
+        autoAlpha: 1, y: 0,
       }, 0.55)
       .to("[data-intro='action']", {
         autoAlpha: 1, y: 0, stagger: 0.08, duration: 0.8,
       }, 0.7)
-      .to(motifs(), {
-        autoAlpha: 1, scale: 1, duration: 0.5, ease: "power2.out",
-        stagger: { each: 0.004, from: "center" },
-      }, 0.6)
+      // La frise se déroule depuis le centre : un seul élément par bandeau
+      .to(bands, { autoAlpha: 1, duration: 0.4 }, 0.6)
+      .to(bands, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: "power2.out" }, 0.6)
       .to(visual, {
         clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "expo.inOut",
       }, 0.7)
@@ -167,26 +140,21 @@
 
     scrollTl
       // L'image se dissout : fondu, flou qui monte, léger zoom
-      // Valeur de départ explicite : partir de "none" fait interpoler les filtres depuis 0
-      .fromTo(visualImg, {
-        filter: "blur(0px)",
-      }, {
-        autoAlpha: 0,
-        scale: 1.08,
-        filter: "blur(18px)",
-        duration: 1,
-        ease: "power1.in",
-        immediateRender: false,
+      .fromTo(visual, { autoAlpha: 1 }, {
+        autoAlpha: 0, duration: 1, ease: "power1.in", immediateRender: false,
       })
+      .fromTo([visualImg, visualBlur], { scale: 1 }, {
+        scale: 1.08, duration: 1, ease: "power1.in", immediateRender: false,
+      }, "<")
+      .fromTo(visualBlur, { opacity: 0 }, { opacity: 1, duration: 0.7 }, "<")
       // Une fois l'image disparue : le texte apparaît (dissolve + scale)
       .to(aboutItems, {
         autoAlpha: 1,
         scale: 1,
-        filter: "blur(0px)",
         duration: 0.9,
         stagger: 0.18,
         ease: "power2.out",
-      }, ">0.05")
+      }, 1.05)
       // Petit temps de respiration avant de libérer le scroll
       .to({}, { duration: 0.35 });
 
@@ -195,6 +163,7 @@
 
     return () => {
       immersion.classList.remove("is-immersive");
+      visualBlur.remove();
       if (lenis) lenis.destroy();
       window.lenis = null;
     };
@@ -430,10 +399,9 @@
     gsap.from(".univers__header", {
       autoAlpha: 0,
       y: 32,
-      filter: "blur(8px)",
       duration: 1.1,
       ease: "power3.out",
-      clearProps: "opacity,visibility,transform,filter",
+      clearProps: "opacity,visibility,transform",
       scrollTrigger: { trigger: ".univers__header", start: "top 85%", once: true },
     });
     // Cartes : rideau qui se lève (pas d'opacité, gérée en CSS pour l'état inactif)
@@ -506,10 +474,9 @@
   gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
     gsap.from(track, {
       autoAlpha: 0,
-      filter: "blur(8px)",
       duration: 1.2,
       ease: "power3.out",
-      clearProps: "opacity,visibility,filter",
+      clearProps: "opacity,visibility",
       scrollTrigger: { trigger: body, start: "top 85%", once: true },
     });
   });
@@ -522,6 +489,7 @@
   const frame = document.querySelector("[data-cta]");
   if (!frame) return;
 
+  const bold = frame.classList.contains("cta__frame--bold");
   const MOTIF_SRC = "assets/frieze-motif-light.svg";
   const MOTIF_SIZE = 27.134;
   const MOTIF_STEP = 12.134;
@@ -547,9 +515,59 @@
     });
   }
 
-  fillFriezes();
-  if ("ResizeObserver" in window) new ResizeObserver(fillFriezes).observe(frame);
-  else window.addEventListener("resize", fillFriezes);
+  // Variante treillis : quatre lignes en chevrons qui se croisent (cotes du SVG de la
+  // maquette, 66 de haut). Un nombre entier de chevrons par côté, pour des angles symétriques.
+  const LATTICE = { size: 66, step: 42, stroke: 4.038, lines: [[3.1, 45.4], [20.35, 62.65], [45.4, 3.1], [62.65, 20.35]] };
+
+  function drawLattice() {
+    friezes.forEach((frieze) => {
+      const vertical = frieze.matches(".frieze--left, .frieze--right");
+      const width = frieze.clientWidth;
+      const height = frieze.clientHeight;
+      if (!width || !height) return;
+      const scale = (vertical ? width : height) / LATTICE.size;
+      const length = vertical ? height : width;
+      const pitch = LATTICE.step * scale;
+      const count = Math.max(5, Math.round(length / pitch));
+      // Pas exact dans les angles (les côtés s’y raccordent), l’écart est réparti entre les deux
+      const inner = (length - 4 * pitch) / (count - 4);
+      const position = (i) => {
+        if (i <= 2) return i * pitch;
+        if (i >= count - 2) return length - (count - i) * pitch;
+        return 2 * pitch + (i - 2) * inner;
+      };
+
+      // Une pointe de plus à chaque bout : les lignes sortent du cadre au lieu de s’y arrêter.
+      // Celle qui part du bord extérieur longe la coupe d’onglet : on l’arrête une pointe
+      // avant, sinon elle laisse un filet dans l’angle.
+      const outer = frieze.matches(".frieze--top, .frieze--left") ? 3.1 : 62.65;
+      const d = LATTICE.lines.map((line) => {
+        const points = [];
+        const first = line[0] === outer ? 1 : -1;
+        const last = line[count % 2] === outer ? count - 1 : count + 1;
+        for (let i = first; i <= last; i++) {
+          const along = position(i).toFixed(2);
+          const across = (line[Math.abs(i % 2)] * scale).toFixed(2);
+          points.push(vertical ? `${across} ${along}` : `${along} ${across}`);
+        }
+        return `M${points.join("L")}`;
+      }).join("");
+
+      const NS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(NS, "svg");
+      const path = document.createElementNS(NS, "path");
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      path.setAttribute("d", d);
+      path.setAttribute("stroke-width", (LATTICE.stroke * scale).toFixed(2));
+      svg.append(path);
+      frieze.replaceChildren(svg);
+    });
+  }
+
+  const drawFrame = bold ? drawLattice : fillFriezes;
+  drawFrame();
+  if ("ResizeObserver" in window) new ResizeObserver(drawFrame).observe(frame);
+  else window.addEventListener("resize", drawFrame);
 
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
@@ -563,11 +581,10 @@
     gsap.from(frame.querySelectorAll(".cta__content > *"), {
       autoAlpha: 0,
       y: 24,
-      filter: "blur(8px)",
       duration: 1.1,
       stagger: 0.12,
       ease: "power3.out",
-      clearProps: "opacity,visibility,transform,filter",
+      clearProps: "opacity,visibility,transform",
       scrollTrigger: { trigger: frame, start: "top 85%", once: true },
     });
   });
@@ -639,20 +656,18 @@
     gsap.from(".faq__title", {
       autoAlpha: 0,
       y: 24,
-      filter: "blur(8px)",
       duration: 1.1,
       ease: "power3.out",
-      clearProps: "opacity,visibility,transform,filter",
+      clearProps: "opacity,visibility,transform",
       scrollTrigger: { trigger: ".faq", start: "top 85%", once: true },
     });
     gsap.from(list.children, {
       autoAlpha: 0,
       y: 16,
-      filter: "blur(6px)",
       duration: 0.9,
       stagger: 0.08,
       ease: "power3.out",
-      clearProps: "opacity,visibility,transform,filter",
+      clearProps: "opacity,visibility,transform",
       scrollTrigger: { trigger: list, start: "top 85%", once: true },
     });
   });
@@ -699,12 +714,14 @@
             start: "top bottom",
             end,
             scrub: true,
+            // Calque graphique réservé aux photos proches de l’écran
+            onToggle: (self) => img.classList.toggle("is-parallax-live", self.isActive),
           },
         });
       });
     });
 
-    return () => classes.forEach(([img, cls]) => img.classList.remove(cls));
+    return () => classes.forEach(([img, cls]) => img.classList.remove(cls, "is-parallax-live"));
   });
 })();
 
@@ -723,30 +740,44 @@
 
   // Le SVG doit être dans le DOM pour piloter son filtre : on le charge
   // et on remplace l’image (qui reste en place si le chargement échoue).
-  fetch(img.getAttribute("src"))
-    .then((res) => (res.ok ? res.text() : Promise.reject()))
-    .then((text) => {
-      const svg = new DOMParser().parseFromString(text, "image/svg+xml").documentElement;
-      const filter = svg.querySelector("filter");
-      const offset = svg.querySelector("feOffset");
-      if (!filter || !offset) return;
+  // Seulement à l’approche du footer : son filtre est coûteux à dessiner.
+  if ("IntersectionObserver" in window) {
+    const near = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      near.disconnect();
+      load();
+    }, { rootMargin: "600px 0px" });
+    near.observe(wrap);
+  } else {
+    load();
+  }
 
-      // Identifiant unique + zone de filtre élargie pour les décalages négatifs
-      const id = "footer-logo-shadow";
-      filter.id = id;
-      svg.querySelector("[filter]").setAttribute("filter", `url(#${id})`);
-      filter.setAttribute("x", "-20");
-      filter.setAttribute("y", "-20");
-      filter.setAttribute("width", "1540");
-      filter.setAttribute("height", "273.049");
+  function load() {
+    fetch(img.getAttribute("src"))
+      .then((res) => (res.ok ? res.text() : Promise.reject()))
+      .then((text) => {
+        const svg = new DOMParser().parseFromString(text, "image/svg+xml").documentElement;
+        const filter = svg.querySelector("filter");
+        const offset = svg.querySelector("feOffset");
+        if (!filter || !offset) return;
 
-      svg.removeAttribute("style");
-      svg.setAttribute("role", "img");
-      svg.setAttribute("aria-label", img.alt);
-      img.replaceWith(svg);
-      animate(svg, offset);
-    })
-    .catch(() => {});
+        // Identifiant unique + zone de filtre élargie pour les décalages négatifs
+        const id = "footer-logo-shadow";
+        filter.id = id;
+        svg.querySelector("[filter]").setAttribute("filter", `url(#${id})`);
+        filter.setAttribute("x", "-20");
+        filter.setAttribute("y", "-20");
+        filter.setAttribute("width", "1540");
+        filter.setAttribute("height", "273.049");
+
+        svg.removeAttribute("style");
+        svg.setAttribute("role", "img");
+        svg.setAttribute("aria-label", img.alt);
+        img.replaceWith(svg);
+        animate(svg, offset);
+      })
+      .catch(() => {});
+  }
 
   function animate(svg, offset) {
     let tx = BASE, ty = BASE, x = BASE, y = BASE;

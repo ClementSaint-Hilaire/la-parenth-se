@@ -44,11 +44,10 @@
       gsap.from(list.children, {
         autoAlpha: 0,
         y: 32,
-        filter: "blur(6px)",
         duration: 1.1,
         stagger: 0.12,
         ease: "power3.out",
-        clearProps: "opacity,visibility,transform,filter",
+        clearProps: "opacity,visibility,transform",
         scrollTrigger: { trigger: list, start: "top 85%", once: true },
       });
     });

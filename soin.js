@@ -85,12 +85,11 @@
     gsap.from(".about-hero__content > *", {
       autoAlpha: 0,
       y: 24,
-      filter: "blur(8px)",
       duration: 1.2,
       stagger: 0.12,
       delay: 0.2,
       ease: "power3.out",
-      clearProps: "opacity,visibility,transform,filter",
+      clearProps: "opacity,visibility,transform",
     });
 
     /* En-têtes de section */
@@ -98,10 +97,9 @@
       gsap.from(el, {
         autoAlpha: 0,
         y: 40,
-        filter: "blur(8px)",
         duration: 1.2,
         ease: "power3.out",
-        clearProps: "opacity,visibility,transform,filter",
+        clearProps: "opacity,visibility,transform",
         scrollTrigger: { trigger: el, start: "top 88%", once: true },
       });
     });
@@ -139,11 +137,10 @@
       gsap.from(article.querySelectorAll(".prestation__content > *"), {
         autoAlpha: 0,
         y: 24,
-        filter: "blur(6px)",
         duration: 1,
         stagger: 0.08,
         ease: "power3.out",
-        clearProps: "opacity,visibility,transform,filter",
+        clearProps: "opacity,visibility,transform",
         scrollTrigger: { trigger: article, start: "top 75%", once: true },
       });
     });
