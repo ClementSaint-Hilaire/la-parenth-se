@@ -211,11 +211,13 @@
   const overlay = document.querySelector(".sidebar-overlay");
   const toggle = document.querySelector(".menu-toggle");
   const items = sidebar.querySelectorAll(".sidebar__item");
+  const mobile = window.matchMedia("(max-width: 767px)");
 
   // Hauteur figée de chaque ligne : la plus grande entre l’état normal et
-  // l’état avec indicateur, pour éviter le saut au survol.
+  // l’état avec indicateur, pour éviter le saut au survol (sans objet sur mobile).
   function lockItemHeights() {
     items.forEach((item) => (item.style.height = ""));
+    if (mobile.matches) return;
     const heights = Array.from(items, (item) => {
       const normal = item.offsetHeight;
       item.classList.add("is-measuring");
@@ -252,6 +254,7 @@
     sidebar.setAttribute("aria-hidden", "false");
     toggle.setAttribute("aria-expanded", "true");
     toggle.setAttribute("aria-label", "Fermer le menu");
+    document.documentElement.classList.add("is-menu-open");
     if (window.lenis) window.lenis.stop();
     timeline.timeScale(1).play();
     items[0].focus({ preventScroll: true });
@@ -264,6 +267,7 @@
     sidebar.setAttribute("aria-hidden", "true");
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Ouvrir le menu");
+    document.documentElement.classList.remove("is-menu-open");
     if (window.lenis) window.lenis.start();
     timeline.timeScale(1.4).reverse();
     toggle.focus({ preventScroll: true });
@@ -271,6 +275,7 @@
 
   toggle.addEventListener("click", () => (isOpen ? closeSidebar() : openSidebar()));
   overlay.addEventListener("click", closeSidebar);
+  sidebar.querySelector(".sidebar__close").addEventListener("click", closeSidebar);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeSidebar();
   });
@@ -304,13 +309,79 @@
     });
   }
 
+  // Mobile : chaque sous-menu est placé juste sous sa rubrique et s’ouvre en
+  // accordéon. Au-delà de 767px, il retourne dans la colonne de droite.
+  const mainCol = sidebar.querySelector(".sidebar__col--main");
+  const subCol = sidebar.querySelector(".sidebar__col--sub");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const sections = Array.from(mainItems)
+    .filter((item) => item.dataset.panel)
+    .map((item) => ({
+      item,
+      row: item.parentElement,
+      panel: sidebar.querySelector(`.sidebar__panel[data-panel="${item.dataset.panel}"]`),
+    }));
+  // Rubrique de la page en cours : dépliée d’office sur mobile
+  const currentSection = sections.find(({ row, panel }) =>
+    [row, panel].some((el) => el.querySelector('[aria-current="page"]'))
+  );
+
+  function setSectionOpen({ item, row, panel }, open) {
+    row.classList.toggle("is-open", open);
+    panel.inert = !open;
+    if (!("direct" in item.dataset)) item.setAttribute("aria-expanded", String(open));
+  }
+
+  function toggleSection(section) {
+    const open = !section.row.classList.contains("is-open");
+    // Position finale de la rubrique, une fois refermée celle ouverte au-dessus
+    let top = section.row.offsetTop + section.row.clientTop; // sans son filet, déjà sous la croix
+    sections.forEach((other) => {
+      if (other === section || !other.row.classList.contains("is-open")) return;
+      if (other.row.offsetTop < section.row.offsetTop) top -= other.panel.offsetHeight;
+      setSectionOpen(other, false);
+    });
+    setSectionOpen(section, open);
+    // La rubrique touchée reste toujours à l’écran
+    if (open && top < mainCol.scrollTop) {
+      gsap.to(mainCol, { scrollTop: top, duration: reduceMotion.matches ? 0 : 0.5, ease: "power2.out" });
+    }
+  }
+
+  function placePanels() {
+    sections.forEach((section) => {
+      const { item, row, panel } = section;
+      if (mobile.matches) {
+        row.append(panel);
+        setSectionOpen(section, section === currentSection);
+      } else {
+        subCol.append(panel);
+        row.classList.remove("is-open");
+        item.removeAttribute("aria-expanded");
+        panel.inert = !panel.classList.contains("is-active");
+      }
+    });
+  }
+  placePanels();
+  mobile.addEventListener("change", placePanels);
+
+  // Tablette et mobile (menu plein écran) : les colonnes défilent au doigt. Lenis est
+  // à l’arrêt quand le menu est ouvert et bloquerait ce défilement sans cet attribut.
+  const fullscreen = window.matchMedia("(max-width: 991px)");
+  function allowColumnScroll() {
+    [mainCol, subCol].forEach((col) => col.toggleAttribute("data-lenis-prevent", fullscreen.matches));
+  }
+  allowColumnScroll();
+  fullscreen.addEventListener("change", allowColumnScroll);
+
   sidebar.addEventListener("click", (e) => {
     const link = e.target.closest("a");
     if (!link) return;
     // data-direct : la rubrique mène directement à sa page (pas de sous-menu)
     if (link.dataset.panel && !("direct" in link.dataset)) {
       e.preventDefault();
-      showPanel(link.dataset.panel);
+      if (mobile.matches) toggleSection(sections.find(({ item }) => item === link));
+      else showPanel(link.dataset.panel);
       return;
     }
     closeSidebar();

@@ -585,6 +585,9 @@ html.lenis body { height: auto; }
 
 .sidebar__col--main { border-right: 1px solid var(--stroke-primary); }
 
+/* Croix de fermeture : tablette et mobile, où le menu couvre tout l’écran */
+.sidebar__close { display: none; }
+
 /* Colonne de droite : les sous-menus sont superposés dans la même cellule,
    seul le panneau actif est visible. */
 .sidebar__col--sub {
@@ -688,6 +691,51 @@ html.lenis body { height: auto; }
 
 @media (max-width: 991px) {
   .sidebar { width: 100vw; }
+
+  /* Menu ouvert : la page derrière ne défile pas */
+  .is-menu-open { overflow: hidden; }
+
+  /* Bandeau de la croix au-dessus des deux colonnes */
+  .sidebar__frame {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 8px;
+  }
+
+  /* Croix : toujours visible, seules les listes défilent en dessous */
+  .sidebar__close {
+    display: flex;
+    flex: none;
+    grid-column: 1 / -1;
+    justify-self: end;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    color: var(--typography-primary);
+  }
+
+  .sidebar__close:focus-visible {
+    outline: 1px solid var(--typography-primary);
+    outline-offset: -4px;
+  }
+
+  .sidebar__col {
+    justify-content: safe center;
+    border-top: 1px solid var(--stroke-primary);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+}
+
+/* Tablette : filets sur toute la largeur de la colonne de droite, et premier
+   filet confondu avec celui du bandeau de la croix quand la liste défile */
+@media (min-width: 768px) and (max-width: 991px) {
+  .sidebar__col--sub { justify-content: stretch; }
+
+  .sidebar__col--main > .sidebar__list,
+  .sidebar__panel { margin-top: -1px; }
 }
 
 /* Écran peu haut : sous-menus resserrés pour que « Retrouver confiance »
@@ -704,12 +752,103 @@ html.lenis body { height: auto; }
   }
 
   .sidebar__frame {
+    display: flex;
     flex-direction: column;
-    overflow-y: auto;
+    gap: 0;
   }
 
-  .sidebar__col--main { border-right: 0; }
-  .sidebar__col--sub { border-left: 0; }
+  .sidebar__close {
+    align-self: flex-end;
+    width: 52px; /* croix centrée sur les « + » de la liste */
+    height: 52px;
+  }
+
+  .sidebar__col--sub { display: none; }
+
+  .sidebar__col--main {
+    position: relative;
+    justify-content: flex-start;
+    border-right: 0;
+    overflow-anchor: none;
+  }
+
+  .sidebar__col--main > .sidebar__list > li:first-child { border-top: 0; }
+
+  .sidebar__item {
+    position: relative;
+    gap: 12px;
+    padding: 22px 20px;
+  }
+
+  .sidebar__label { font-size: 18px; }
+
+  /* Rubriques avec sous-menu : « + » qui devient « − » à l’ouverture */
+  .sidebar__item[aria-expanded] { padding-right: 40px; }
+  .sidebar__col--main .sidebar__item[aria-expanded] .sidebar__indicator { display: none; }
+
+  .sidebar__item[aria-expanded]::before,
+  .sidebar__item[aria-expanded]::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    width: 12px;
+    height: 1px;
+    margin-top: -0.5px;
+    background: currentColor;
+    transition: rotate 0.5s var(--ease-soft);
+  }
+
+  .sidebar__item[aria-expanded="false"]::after { rotate: 90deg; }
+
+  /* Sous-menu en accordéon, juste sous sa rubrique (déplacé par main.js).
+     Hauteur animée comme la FAQ : la ligne de grille passe de 0fr à 1fr. */
+  .sidebar__col--main .sidebar__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    opacity: 1;
+    transition:
+      grid-template-rows 0.5s var(--ease-soft),
+      visibility 0s linear 0.5s;
+  }
+
+  .sidebar__col--main .is-open > .sidebar__panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows 0.5s var(--ease-soft),
+      visibility 0s linear 0s;
+  }
+
+  .sidebar__panel .sidebar__list {
+    min-height: 0;
+    overflow: hidden;
+    border-bottom: 0;
+  }
+
+  /* Second niveau : aligné sur le texte de la rubrique, en plus petit */
+  .sidebar__panel .sidebar__item { padding: 14px 20px 14px 48px; }
+  .sidebar__panel .sidebar__group { padding: 14px 20px 14px 48px; }
+  .sidebar__panel .sidebar__label { font-size: var(--font-size-m); }
+
+  /* Page en cours : un seul motif, dans la marge, pour ne jamais toucher le texte */
+  .sidebar__panel .sidebar__item[aria-current="page"] .sidebar__indicator {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    display: flex;
+    translate: 0 -50%;
+  }
+
+  .sidebar__panel .sidebar__indicator img:not(:first-child) { display: none; }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .sidebar__col--main .sidebar__panel,
+  .sidebar__col--main .is-open > .sidebar__panel,
+  .sidebar__item[aria-expanded]::before,
+  .sidebar__item[aria-expanded]::after { transition: none; }
 }
 
 /* ==========================================================================
