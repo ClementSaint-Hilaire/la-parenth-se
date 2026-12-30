@@ -768,7 +768,7 @@
         filter.setAttribute("x", "-20");
         filter.setAttribute("y", "-20");
         filter.setAttribute("width", "1540");
-        filter.setAttribute("height", "273.049");
+        filter.setAttribute("height", "470.195");
 
         svg.removeAttribute("style");
         svg.setAttribute("role", "img");

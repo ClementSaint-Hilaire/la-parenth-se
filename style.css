@@ -327,7 +327,7 @@ html.lenis body { height: auto; }
 
 .navbar__logo img {
   width: 154.474px;
-  height: 24px;
+  height: 44.303px;
 }
 
 /* ==========================================================================
@@ -1504,7 +1504,7 @@ html.lenis body { height: auto; }
 
 .footer__logo {
   width: 100%;
-  aspect-ratio: 1500 / 233.049;
+  aspect-ratio: 1500 / 430.195;
 }
 
 .footer__logo img,
@@ -1688,7 +1688,7 @@ html.lenis body { height: auto; }
 
 .story__brand > img {
   width: 270.33px;
-  height: 42px;
+  height: 77.531px;
 }
 
 /* Filet de motifs fins couchés, qui se chevauchent */
@@ -1992,7 +1992,7 @@ html.lenis body { height: auto; }
 
   .story__brand > img {
     width: 205.95px;
-    height: 32px;
+    height: 59.067px;
   }
 
   .story__col,
@@ -3720,7 +3720,7 @@ html.lenis body { height: auto; }
 .gift-art__logo {
   left: calc(542.81 * var(--u));
   width: calc(154.474 * var(--u));
-  height: calc(24 * var(--u));
+  height: calc(44.303 * var(--u));
   max-width: none;
 }
 
