@@ -3089,6 +3089,19 @@ html.lenis body { height: auto; }
   color: var(--typography-secondary);
 }
 
+/* Cinq étapes : trois puis deux centrées (une seule ligne serait trop serrée) */
+@media (min-width: 992px) {
+  .svc-steps__list:has(> :nth-child(5):last-child) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 64px;
+  }
+
+  .svc-steps__list:has(> :nth-child(5):last-child) > .svc-step { grid-column: span 2; }
+
+  .svc-steps__list:has(> :nth-child(5):last-child) > .svc-step:nth-child(4) { grid-column: 2 / span 2; }
+}
+
 /* 06 — Possibilités : cartes à filet (numéro généré, titre, texte et précisions facultatifs).
    2 ou 4 cartes : deux colonnes ; 3 cartes : trois colonnes ; 1 carte : centrée. */
 .svc-options {
@@ -3326,6 +3339,9 @@ html.lenis body { height: auto; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 48px;
   }
+
+  /* Cinq étapes : la dernière occupe toute la ligne */
+  .svc-step:nth-child(5):last-child { grid-column: 1 / -1; }
 
   .svc-options { padding: 64px var(--gutter) 96px; }
 
