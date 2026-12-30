@@ -3622,12 +3622,15 @@ html.lenis body { height: auto; }
   rotate: -4deg;
   translate: -5px 0;
 }
-.gift-face--back { transform: rotateY(180deg) translateZ(calc(var(--t) / 2)); }
+.gift-face--back {
+  background: #fff;
+  transform: rotateY(180deg) translateZ(calc(var(--t) / 2));
+}
 
 /* Tranches : la couleur du papier du verso, un peu plus claire en haut, plus sombre en bas */
 .gift-edge {
   position: absolute;
-  background: #e6dccb;
+  background: #f3f3f3;
 }
 
 .gift-edge--top,
@@ -3640,13 +3643,13 @@ html.lenis body { height: auto; }
 .gift-edge--top {
   top: calc(var(--t) / -2);
   transform: rotateX(90deg);
-  background: #f4eee3;
+  background: #fff;
 }
 
 .gift-edge--bottom {
   top: calc(100% - var(--t) / 2);
   transform: rotateX(-90deg);
-  background: #d5c8b3;
+  background: #dedede;
 }
 
 .gift-edge--left,
@@ -3654,7 +3657,7 @@ html.lenis body { height: auto; }
   top: 0;
   width: var(--t);
   height: 100%;
-  background: linear-gradient(180deg, #ece4d6, #dbcfbc);
+  background: linear-gradient(180deg, #f7f7f7, #e6e6e6);
 }
 
 .gift-edge--left {
@@ -3807,13 +3810,17 @@ html.lenis body { height: auto; }
 .gift-qr__part--eye-bl { top: 75%; left: 1.67%; }
 .gift-qr__part--dot-bl { top: 81.67%; left: 8.33%; }
 
-/* Verso : grain de papier Canson 300 g en relief (textures neutres à 50 % de gris,
-   en lumière douce). Deux éclairages, mêlés selon l’angle par cadeau.js. */
+/* Verso : grain de papier Canson 300 g en relief (textures neutres à 50 % de gris).
+   Sur papier blanc, la lumière douce n’a aucun effet : la densité couleur ramène le
+   gris neutre au blanc, le voile blanc règle la force du grain (plus opaque = plus
+   discret), et seuls les creux assombrissent le papier (produit).
+   Deux éclairages, mêlés selon l’angle par cadeau.js. */
 .gift-face__grain {
   position: absolute;
   inset: 0;
-  background: url("assets/carte-cadeau/canson-grain-gauche.webp") 0 0 / 46cqw auto repeat;
-  mix-blend-mode: soft-light;
+  background: linear-gradient(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.75)), url("assets/carte-cadeau/canson-grain-gauche.webp") 0 0 / 46cqw auto repeat #808080;
+  background-blend-mode: normal, color-dodge;
+  mix-blend-mode: multiply;
   opacity: 0.5;
   pointer-events: none;
   will-change: opacity;
@@ -3821,7 +3828,7 @@ html.lenis body { height: auto; }
 
 /* Chargées avec la page : différées, elles devenaient l’« élément principal »
    mesuré par Chrome (LCP) en s’affichant après la tapisserie */
-.gift-face__grain--right { background-image: url("assets/carte-cadeau/canson-grain-droite.webp"); }
+.gift-face__grain--right { background-image: linear-gradient(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.75)), url("assets/carte-cadeau/canson-grain-droite.webp"); }
 
 /* Lumière : reflet blanc et ombrage selon l’angle. cadeau.js ne change que leur
    transform et leur opacité, ce que le navigateur compose sans repeindre la carte. */

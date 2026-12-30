@@ -4,7 +4,7 @@
    moteur WebGPU de @figma/expressive-components (export « runtime », sans React),
    comme le ferait son composant <ShaderFill>.
    Sans WebGPU (ou en ouvrant le fichier hors serveur), le canvas est retiré :
-   le verso garde la couleur unie du papier (#EFE5D7), définie en CSS.
+   le verso garde la couleur unie du papier (#FFF), définie en CSS.
    Le moteur et le shader ne sont téléchargés et lancés qu’une fois le verso
    préparé par cadeau.js, après le chargement : ils ne retardent pas la page.
    ========================================================================== */
@@ -24,7 +24,7 @@ const PARAMS = {
   marginLine: false,
   grainScale: 1.5,
   paperAge: 0,
-  paperColor: { r: 0.9372549057006836, g: 0.8980392217636108, b: 0.843137264251709, a: 1 },
+  paperColor: { r: 1, g: 1, b: 1, a: 1 }, // #FFF (maquette : #EFE5D7)
   grainIntensity: 0.3700000047683716,
   verticalLineCount: 0,
 };
